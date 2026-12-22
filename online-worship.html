@@ -3,16 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Online Christian Worship Groups | Frothland</title>
-<meta name="description" content="Explore ways to worship with Christians in other time zones through song, Scripture readings and quiet moments of listening together." />
+<title>Online worship groups anytime · In development | Frothland</title>
+<meta name="robots" content="noindex,follow" />
 <link rel="canonical" href="https://frothland.com/online-worship.html" />
 <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-<meta name="robots" content="index,follow,max-image-preview:large" />
-<meta property="og:site_name" content="Frothland" />
-<meta property="og:title" content="Online Christian Worship Groups | Frothland" />
-<meta property="og:description" content="Explore ways to worship with Christians in other time zones through song, Scripture readings and quiet moments of listening together." />
-<meta property="og:url" content="https://frothland.com/online-worship.html" />
-<meta property="og:type" content="website" />
 <style>
 /* Fredoka variable font, Latin subset from Fontsource. 
 Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
@@ -20,7 +14,6 @@ Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
-
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
@@ -121,931 +114,619 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --reading: "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --display: "Fredoka", ui-rounded, "Arial Rounded MT Bold", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
+:root {
+  --ink: #1b3352;
+  --coral: #bf3e33;
+  --sun: #ffbf2f;
+  --paper: #fffaf0;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: var(--ink);
 
-  :root {
-    --a: #c69cff;
-    --b: #76e8ff;
-    --c: #ffd36e;
-    --bg0: #03050d;
-    --bg1: #07172e;
-    --white: #f7fbff;
-    --muted: #e0eaf7;
-    --line: rgba(255,255,255,.18);
-    --glass: rgba(255,255,255,.075);
-  }
-
-  * {
-    box-sizing: border-box;
+  font: 500 1.125rem/1.52 var(--reading);
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-underline-offset: .17em }
+a, button { touch-action: manipulation }
+button { color: inherit; font: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid #1248a4; outline-offset: 5px }
+::selection { background: #ffe18b; color: #132946 }
+h1 { margin: 0 }
+h1,.wordmark {
+  font-family: var(--display);
+  font-weight: 570;
+  text-wrap: balance;
+  line-height: 1.12;
+}
+svg { display: block; overflow: visible }
+  html, body {
     margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
+    min-height: 100%;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255,255,255,0.95) 0 9%, transparent 34%),
+      radial-gradient(circle at 15% 20%, rgba(255, 219, 183, 0.52), transparent 31%),
+      radial-gradient(circle at 88% 16%, rgba(205, 231, 196, 0.52), transparent 28%),
+      linear-gradient(180deg, #fffaf1 0%, #fff4e5 38%, #f5e0c5 100%);
+    overflow-x: hidden;
   }
 
   body {
-    min-height: 100vh;
-    overflow-x: hidden;
-    color: var(--white);
-    font-family: var(--reading);
-    font-size: clamp(1.0625rem, 1rem + .21vw, 1.1875rem);
-    line-height: 1.56;
-    overflow-wrap: anywhere;
-    -webkit-text-size-adjust: 100%;
-    background:
-      radial-gradient(circle at 18% 16%, color-mix(in srgb, var(--a) 28%, transparent), transparent 30%),
-      radial-gradient(circle at 84% 18%, color-mix(in srgb, var(--b) 26%, transparent), transparent 32%),
-      radial-gradient(circle at 52% 92%, color-mix(in srgb, var(--c) 22%, transparent), transparent 38%),
-      linear-gradient(135deg, var(--bg0), var(--bg1) 48%, #02030a 100%);
+    position: relative;
   }
 
   body::before {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: 0;
     pointer-events: none;
-    background:
-      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(circle at center, black 18%, transparent 82%);
+    z-index: 0;
+    background-image:
+      radial-gradient(circle, rgba(255, 255, 255, 0.72) 0 1px, transparent 1.8px),
+      radial-gradient(circle, rgba(204, 151, 68, 0.18) 0 1px, transparent 1.9px);
+    background-size: 72px 72px, 118px 118px;
+    background-position: 0 0, 28px 46px;
+    animation: starDrift 28s linear infinite;
+    opacity: 0.8;
   }
 
   body::after {
     content: "";
     position: fixed;
-    inset: -20%;
+    inset: auto -10% -14% -10%;
+    height: 42vh;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.85), transparent 55%),
+      linear-gradient(180deg, transparent, rgba(251, 231, 196, 0.72) 52%, rgba(255, 249, 237, 0.95));
+    filter: blur(1px);
+  }
+
+  @keyframes starDrift {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-72px, 72px, 0); }
+  }
+
+  .aura {
+    position: fixed;
     z-index: 0;
     pointer-events: none;
-    opacity: .58;
-    filter: blur(46px);
-    background:
-      conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--a) 18%, transparent), transparent, color-mix(in srgb, var(--b) 18%, transparent), transparent);
-    animation: auroraSpin 38s linear infinite;
+    border-radius: 999px;
+    filter: blur(42px);
+    opacity: 0.58;
+    mix-blend-mode: multiply;
+    animation: floatAura 15s ease-in-out infinite;
   }
 
-  @keyframes auroraSpin {
-    to { transform: rotate(360deg); }
+  .aura.one {
+    width: 470px;
+    height: 470px;
+    left: -180px;
+    top: 190px;
+    background: rgba(245, 185, 139, 0.5);
   }
 
-  #starfield {
+  .aura.two {
+    width: 520px;
+    height: 520px;
+    right: -210px;
+    top: 120px;
+    background: rgba(190, 224, 177, 0.56);
+    animation-delay: -6s;
+  }
+
+  .aura.three {
+    width: 420px;
+    height: 420px;
+    left: 40%;
+    bottom: -220px;
+    background: rgba(246, 210, 139, 0.45);
+    animation-delay: -10s;
+  }
+
+  @keyframes floatAura {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(26px, -24px, 0) scale(1.06); }
+  }
+
+  .scripture-wall {
     position: fixed;
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    opacity: .78;
-  }
-
-  .scripture-cloud {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
     overflow: hidden;
-    opacity: .19;
-    font-family: Georgia, "Times New Roman", serif;
   }
 
-  .scripture-cloud span {
+  .scripture-wall span {
     position: absolute;
-    color: white;
-    white-space: nowrap;
-    text-shadow: 0 0 20px color-mix(in srgb, var(--a) 42%, transparent);
-    animation: drift linear infinite;
-  }
-
-  @keyframes drift {
-    from { transform: translate3d(-12vw, 0, 0) rotate(var(--r)); }
-    to { transform: translate3d(14vw, -18vh, 0) rotate(var(--r)); }
-  }
-
-  .page {
-    position: relative;
-    z-index: 2;
-    width: min(1220px, calc(100% - 36px));
-    margin: 0 auto;
-    padding: 28px 0 70px;
-  }
-
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    margin-bottom: 52px;
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--white);
-    text-decoration: none;
-    font-size: 1.5rem;
-    letter-spacing: .005em;
-  }
-
-  .brand-mark {
-    width: 46px;
-    height: 46px;
-    border-radius: 18px;
-    display: grid;
-    place-items: center;
-    background:
-      radial-gradient(circle at 32% 22%, rgba(255,255,255,.28), transparent 35%),
-      linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.04));
-    border: 1px solid rgba(255,255,255,.24);
-    box-shadow:
-      0 0 32px color-mix(in srgb, var(--a) 40%, transparent),
-      inset 0 1px 0 rgba(255,255,255,.2);
-    backdrop-filter: blur(18px);
-  }
-
-  .back {
-    color: var(--white);
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid rgba(255,255,255,.18);
-    border-radius: 999px;
-    padding: 10px 16px;
-    background: rgba(255,255,255,.055);
-    backdrop-filter: blur(14px);
-    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
-  }
-
-  .back:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--a) 52%, white 18%);
-    box-shadow: 0 0 28px color-mix(in srgb, var(--a) 36%, transparent);
-  }
-
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);
-    gap: clamp(30px, 6vw, 82px);
-    align-items: center;
-    min-height: 70vh;
-  }
-
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 14px;
-    margin-bottom: 22px;
-    border-radius: 999px;
-    border: 1px solid rgba(255,255,255,.2);
-    background: rgba(255,255,255,.065);
-    backdrop-filter: blur(14px);
-    color: var(--white);
-    font-weight: 600;
-    line-height: 1.4;
-    font-size: 1rem;
-  }
-
-  .kicker-dot {
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border-radius: 99px;
-    background: var(--a);
-    box-shadow: 0 0 18px var(--a), 0 0 32px var(--b);
-    animation: pulse 1.8s ease-in-out infinite alternate;
-  }
-
-  @keyframes pulse {
-    to { transform: scale(1.55); opacity: .62; }
-  }
-
-  h1, h2, h3, .brand, .btn, .num, .steps li strong, .steps li span, .signal-line b {
-    font-family: var(--display);
-    font-weight: 590;
-    line-height: 1.17;
-  }
-
-  h1, h2, h3 {
-    text-wrap: balance;
-  }
-
-  h1 {
-    font-size: clamp(2.35rem, 6.7vw, 5.45rem);
-    line-height: 1.06;
-    letter-spacing: -.016em;
-    color: var(--a);
-    color: color-mix(in srgb, var(--a) 66%, white);
-    margin-bottom: 24px;
-  }
-
-  .hero > div:first-child, .brand, footer {
-    text-shadow: 0 2px 4px #060d21, 0 0 12px #060d21;
-  }
-  .hero .btn { text-shadow: none }
-  .hero > *, .pathway > *, .final > *, .mission-grid > * {
-    min-width: 0;
-  }
-
-  a:focus-visible {
-    outline: 3px solid var(--b);
-    outline-offset: 5px;
-  }
-
-  .lead {
-    color: var(--muted);
-    font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem);
-    line-height: 1.58;
-    max-width: 52ch;
-    margin-bottom: 30px;
-  }
-
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 54px;
-    padding: 12px 24px;
-    color: #0c1932;
-    text-decoration: none;
-    font-size: 1.21rem;
-    text-align: center;
-    border-radius: 999px;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,.28);
-    box-shadow: 0 0 34px color-mix(in srgb, var(--a) 34%, transparent);
-    isolation: isolate;
-  }
-
-  .btn::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(105deg, var(--a), var(--b), var(--c));
-    opacity: 1;
-  }
-
-  .btn::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 70px;
-    height: 180%;
-    left: -100px;
-    top: -40%;
-    background: rgba(255,255,255,.52);
-    transform: rotate(22deg);
-    animation: sweep 3.5s ease-in-out infinite;
-  }
-
-  @keyframes sweep {
-    0%, 42% { left: -100px; }
-    70%, 100% { left: 120%; }
-  }
-
-  .quiet-link {
-    color: var(--white);
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255,255,255,.34);
-    padding-bottom: 4px;
-  }
-
-  .visual {
-    position: relative;
-    display: grid;
-    align-items: end;
-    padding-top: 218px;
-    min-height: 540px;
-    border-radius: 46px;
-    border: 1px solid rgba(255,255,255,.18);
-    background:
-      radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--a) 24%, transparent), transparent 34%),
-      linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.035));
-    overflow: hidden;
-    backdrop-filter: blur(20px);
-    box-shadow:
-      0 26px 90px rgba(0,0,0,.38),
-      inset 0 1px 0 rgba(255,255,255,.18);
-  }
-
-  .visual::before {
-    content: "";
-    position: absolute;
-    inset: 9%;
-    border-radius: 50%;
-    background:
-      repeating-radial-gradient(circle, transparent 0 22px, rgba(255,255,255,.055) 23px 24px),
-      repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,255,255,.045) 39px 40px);
-    border: 1px solid rgba(255,255,255,.18);
-    box-shadow:
-      0 0 60px color-mix(in srgb, var(--a) 42%, transparent),
-      inset 0 0 70px color-mix(in srgb, var(--b) 14%, transparent);
-    animation: globeBreathe 5s ease-in-out infinite;
-  }
-
-  @keyframes globeBreathe {
-    50% { transform: scale(1.035); filter: hue-rotate(18deg); }
-  }
-
-  .symbol {
-    position: absolute;
-    left: 50%;
-    top: 121px;
-    transform: translate(-50%, -50%);
-    width: min(184px, 55%);
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    border-radius: 999px;
-    font-size: 5.4rem;
-    line-height: 1;
-    background:
-      radial-gradient(circle at 36% 26%, rgba(255,255,255,.24), transparent 26%),
-      linear-gradient(135deg, color-mix(in srgb, var(--a) 30%, transparent), color-mix(in srgb, var(--b) 14%, transparent));
-    border: 1px solid rgba(255,255,255,.24);
-    box-shadow:
-      0 0 48px color-mix(in srgb, var(--a) 42%, transparent),
-      inset 0 0 70px rgba(255,255,255,.05);
-    animation: symbolFloat 4s ease-in-out infinite;
-  }
-
-  @keyframes symbolFloat {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); }
-    50% { transform: translate(-50%, calc(-50% - 18px)) scale(1.04); }
-  }
-
-  .orbit {
-    position: absolute;
-    inset: 18%;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--a) 54%, transparent);
-    transform: rotateX(68deg) rotateZ(0deg);
-    animation: orbit 9s linear infinite;
-  }
-
-  .orbit.two {
-    inset: 23%;
-    border-color: color-mix(in srgb, var(--b) 54%, transparent);
-    transform: rotateX(72deg) rotateZ(45deg);
-    animation-duration: 13s;
-  }
-
-  .orbit.three {
-    inset: 30%;
-    border-color: color-mix(in srgb, var(--c) 48%, transparent);
-    transform: rotateX(64deg) rotateZ(-38deg);
-    animation-duration: 17s;
-  }
-
-  @keyframes orbit {
-    to { rotate: 360deg; }
-  }
-
-  .beacon {
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    border-radius: 99px;
-    background: white;
-    box-shadow: 0 0 20px white, 0 0 38px var(--a);
-    animation: beacon 1.7s ease-in-out infinite alternate;
-  }
-
-  .beacon::after {
-    content: "";
-    position: absolute;
-    inset: -12px;
-    border-radius: 99px;
-    border: 1px solid rgba(255,255,255,.35);
-    animation: ripple 2s linear infinite;
-  }
-
-  .b1 { left: 24%; top: 28%; }
-  .b2 { left: 70%; top: 30%; animation-delay: .2s; }
-  .b3 { left: 58%; top: 65%; animation-delay: .45s; }
-  .b4 { left: 30%; top: 69%; animation-delay: .7s; }
-  .b5 { left: 78%; top: 58%; animation-delay: .95s; }
-
-  @keyframes beacon {
-    to { transform: scale(1.35); opacity: .58; }
-  }
-
-  @keyframes ripple {
-    from { transform: scale(.3); opacity: .85; }
-    to { transform: scale(1.9); opacity: 0; }
-  }
-
-  .signal-panel {
-    position: relative;
-    min-width: 0;
-    margin: clamp(12px, 1.4vw, 22px);
-    padding: clamp(16px, 2vw, 26px);
-    border-radius: 28px;
-    border: 1px solid rgba(255,255,255,.16);
-    background: rgba(5,14,35,.88);
-    backdrop-filter: blur(16px);
-  }
-
-  .signal-panel h2 {
-    font-size: clamp(1.5rem, 2.1vw, 1.9rem);
-    color: var(--a);
-    margin-bottom: 16px;
-  }
-
-  .signal-line {
-    display: grid;
-    grid-template-columns: 5.4em minmax(0,1fr);
-    gap: 14px;
-    padding: 9px 0;
-    border-top: 1px solid rgba(255,255,255,.1);
-    opacity: 0;
-    transform: translateY(8px);
-    animation: lineIn .7s ease forwards;
-    animation-delay: var(--d);
-  }
-
-  .signal-line b {
-    font-size: 1.1em;
-    line-height: 1.4;
-    color: white;
-  }
-
-  .signal-line span {
-    color: var(--muted);
-  }
-
-  @keyframes lineIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .verse {
-    margin-top: 18px;
-    color: var(--b);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.15rem;
-    line-height: 1.55;
-  }
-
-  .mission-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 78px;
-  }
-
-  .mission-card {
-    position: relative;
-    min-height: 260px;
-    padding: 25px;
-    border-radius: 32px;
-    border: 1px solid rgba(255,255,255,.17);
-    background: linear-gradient(155deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
-    backdrop-filter: blur(18px);
-    box-shadow: 0 22px 62px rgba(0,0,0,.28);
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(18px);
-    animation: reveal .8s ease forwards;
-    animation-delay: var(--d);
-  }
-
-  .mission-card::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    background: radial-gradient(circle at var(--mx, 50%) var(--my, 20%), color-mix(in srgb, var(--a) 30%, transparent), transparent 30%);
-    opacity: 0;
-    transition: opacity .25s ease;
-    pointer-events: none;
-  }
-
-  .mission-card:hover::before {
-    opacity: 1;
-  }
-
-  .mission-card:hover {
-    transform: translateY(-8px);
-    border-color: color-mix(in srgb, var(--a) 45%, white 10%);
-    box-shadow: 0 30px 76px rgba(0,0,0,.34), 0 0 30px color-mix(in srgb, var(--a) 18%, transparent);
-  }
-
-  .num {
-    display: block;
-    color: var(--a);
-    font-size: 1.3rem;
-    margin-bottom: 32px;
-  }
-
-  .mission-card h3 {
-    position: relative;
-    font-size: clamp(1.5rem, 2.1vw, 1.875rem);
-    margin-bottom: 13px;
-  }
-
-  .mission-card p {
-    position: relative;
-    color: var(--muted);
-    line-height: 1.68;
-  }
-
-  .pathway {
-    margin-top: 24px;
-    display: grid;
-    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
-    gap: 22px;
-    align-items: stretch;
-  }
-
-  .path-title {
-    border-radius: 36px;
-    padding: clamp(28px, 5vw, 54px);
-    background:
-      linear-gradient(135deg, color-mix(in srgb, var(--a) 14%, transparent), color-mix(in srgb, var(--b) 12%, transparent)),
-      rgba(255,255,255,.045);
-    border: 1px solid rgba(255,255,255,.16);
-    backdrop-filter: blur(18px);
-  }
-
-  .path-title h2 {
-    font-size: clamp(2rem, 4vw, 3.6rem);
-    line-height: 1.09;
-    color: var(--a);
-    margin-bottom: 16px;
-  }
-
-  .path-title p {
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  .steps {
-    list-style: none;
-    display: grid;
-    gap: 12px;
-  }
-
-  .steps li {
-    display: grid;
-    grid-template-columns: 2.15em minmax(0,1fr);
-    gap: 5px 12px;
-    align-items: start;
-    padding: 18px;
-    border-radius: 26px;
-    background: rgba(255,255,255,.07);
-    border: 1px solid rgba(255,255,255,.14);
-    backdrop-filter: blur(14px);
-  }
-
-  .steps li span {
-    color: var(--b);
-    font-size: 1.3rem;
-    grid-row: 1 / span 2;
-  }
-
-  .steps li strong {
-    font-size: 1.35rem;
-  }
-
-  .steps li em {
-    grid-column: 2;
-    font-style: normal;
-    color: var(--muted);
-  }
-
-  .final {
-    margin-top: 24px;
-    padding: clamp(30px, 5vw, 64px);
-    border-radius: 42px;
-    border: 1px solid rgba(255,255,255,.18);
-    background:
-      radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--c) 18%, transparent), transparent 30%),
-      linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
-    backdrop-filter: blur(18px);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 24px;
-    align-items: center;
-  }
-
-  .final h2 {
-    font-size: clamp(2rem, 4.5vw, 4.2rem);
-    line-height: 1.1;
-    color: var(--white);
-    margin-bottom: 14px;
-  }
-
-  .final p {
-    color: var(--muted);
-    line-height: 1.74;
-    max-width: 780px;
-  }
-
-  .seal {
-    width: clamp(110px, 16vw, 180px);
-    aspect-ratio: 1;
-    border-radius: 38%;
-    background:
-      radial-gradient(circle at 50% 50%, rgba(255,255,255,.92) 0 8%, transparent 9%),
-      linear-gradient(135deg, var(--a), var(--b), var(--c));
-    box-shadow: 0 0 48px color-mix(in srgb, var(--a) 52%, transparent);
-    animation: sealMorph 2.3s ease-in-out infinite alternate;
-  }
-
-  @keyframes sealMorph {
-    from { border-radius: 34% 66% 58% 42%; transform: rotate(-5deg); }
-    to { border-radius: 58% 42% 36% 64%; transform: rotate(5deg) scale(1.06); }
-  }
-
-  .final .note {
-    margin-top: 18px;
-    color: var(--b);
-    font-size: 1.0625rem;
-    line-height: 1.55;
-  }
-
-  footer {
-    margin-top: 50px;
-    text-align: center;
-    color: var(--muted);
-  }
-
-  .mission-card, .steps li, .path-title, .final {
-    background-color: rgba(6,17,39,.65);
-  }
-
-  @keyframes reveal {
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (max-width: 980px) {
-    h1 { font-size: clamp(2.25rem, 14vw, 5.3rem); }
-    .hero, .pathway, .final {
-      grid-template-columns: 1fr;
-    }
-
-    .visual {
-      min-height: 520px;
-    }
-
-    .mission-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .seal {
-      justify-self: center;
+    left: var(--x);
+    top: var(--y);
+    max-width: var(--w);
+    font-size: var(--s);
+    line-height: 1.08;
+    transform: rotate(var(--r));
+    color: rgba(4, 87, 145, 0.72);
+    opacity: clamp(0.34, calc(var(--o) * 3.25), 0.68);
+    font-family: "Avenir Next", "Helvetica Neue", Arial, system-ui, sans-serif;
+    font-weight: 850;
+    letter-spacing: -0.035em;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.72), 0 0 10px rgba(180,241,255,0.62);
+    mix-blend-mode: multiply;
+    user-select: none;
+    white-space: normal;
+  }
+
+  .scripture-wall span.big {
+    opacity: clamp(0.38, calc(var(--o) * 3.45), 0.72);
+    font-weight: 950;
+  }
+  @media (max-width: 720px) {
+    .scripture-wall span {
+      font-size: calc(var(--s) * 0.62);
+      max-width: min(var(--w), 76vw);
     }
   }
+.home { position: relative; z-index: 3; overflow: clip }
+.wordmark {
+  paint-order: stroke fill;
+  -webkit-text-stroke: .107em #fffdf6;
+  text-shadow: 0 2px 2px #fffdf6;
+}
+.wordmark svg { -webkit-text-stroke: 0 }
 
-  @media (max-width: 640px) {
-    .cta-row a.quiet-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 6px; }
-    a { touch-action: manipulation; }
-    .topbar {
-      align-items: flex-start;
-      flex-direction: column;
-    }
 
-    .hero { min-height: auto; }
-    .path-title, .final, .mission-card { padding: 22px; }
+#confettiCanvasFrothland {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+  padding: clamp(16px,2vw,28px) 0 0;
+  position: relative;
+  width: min(1160px,92%);
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(1.55rem,2.4vw,2rem);
+  letter-spacing: -.025em;
+  font-weight: 610;
+  text-decoration: none;
+}
+.wordmark svg { width: 1.45em }
+.language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 17px;
+  border: 1.5px solid #b2c9c7;
+  border-radius: 30px;
+  background: #fffefa;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 650;
+}
+.language svg { width: 1.2em; stroke: currentColor; stroke-width: 1.8; fill: none }
+.language:hover { border-color: #286b66; background: #edfcf6 }
 
-    .visual {
-      padding-top: 0;
-      min-height: auto;
-    }
-
-    .visual::before,
-    .symbol,
-    .orbit,
-    .beacon {
-      display: none;
-    }
-
-    .signal-panel { margin: 10px; }
-
-    .signal-line {
-      grid-template-columns: 1fr;
-      gap: 4px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-
-    html { scroll-behavior: auto; }
-
-    .mission-card, .signal-line {
-      opacity: 1;
-      transform: none;
-    }
-  }
+.wordmark .back { width:.8em; margin-right:.06em }
+.home { display:flex; flex-direction:column; min-height:100vh; min-height:100svh }
+.masthead { margin:0 auto }
+main {
+  flex:1;
+  display:grid;
+  place-items:center;
+  padding:clamp(26px,5vh,68px) 0 clamp(46px,10vh,108px);
+}
+.letter {
+  width:min(800px,92vw);
+  padding:clamp(24px,4.5vh,54px) clamp(16px,4vw,50px) clamp(35px,5.5vh,62px);
+  text-align:center;
+  border-radius:clamp(28px,4vw,44px);
+  background:rgba(255,253,247,.96);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+  border:2px solid #fff;
+  box-shadow:0 16px 48px -18px rgba(86,56,22,.20);
+}
+.messenger { width:clamp(142px,26vh,218px); max-width:60%; margin:0 auto clamp(11px,2.4vh,24px) }
+h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013em; line-height:1.13 }
+.accent { color:var(--coral); position:relative; display:inline-block; margin-top:.06em }
+.accent svg { width:97%; position:absolute; left:1%; bottom:-.24em }
+:lang(zh) h1 { font-size:clamp(1.45rem,3.95vw,2.76rem); font-weight:750; line-height:1.36; letter-spacing:.01em }
+.home-link {
+  display:inline-flex;
+  max-width:100%;
+  justify-content:center;
+  align-items:center;
+  gap:.45em;
+  border-radius:50px;
+  margin-top:clamp(34px,5vh,56px);
+  padding:.58em 1.05em .63em;
+  background:#ffdf89;
+  box-shadow:0 4px 0 #edb64a;
+  font:550 clamp(1.22rem,3.2vw,1.98rem)/1.25 var(--display);
+  text-decoration:none;
+  transition:transform .2s ease,background .2s ease;
+}
+.home-link svg { width:1em; flex:none }
+.home-link span { overflow-wrap:anywhere }
+.home-link:is(:hover,:focus-visible) { background:#ffcf60; transform:translateY(-3px) }
+.home-link:active { transform:translateY(2px) }
+@media (max-width: 640px) {
+  .masthead .wordmark { min-height: 44px; }
+  .letter .home-link { min-height: 44px; }
+  .wordmark { font-size:clamp(1.18rem,5.7vw,1.65rem); gap:5px }
+  .language { font-size:.93rem; padding-inline:12px; gap:5px }
+  .letter { padding-inline:12px }
+  h1 { font-size:clamp(1.68rem,7vw,2.36rem) }
+  .home-link { font-size:clamp(1.15rem,5.45vw,1.6rem); padding-inline:.85em }
+}
+@media(max-width:460px) {
+  .language svg { display:none }
+  .masthead { width:93% }
+  .language { font-size:.88rem; padding-inline:10px }
+  .accent { margin-top:.16em }
+}
+@media(max-height:540px) {
+  main { padding-block:18px 28px }
+  .letter { padding-block:16px 24px }
+  .messenger { width:98px; margin-bottom:6px }
+  h1 { font-size:1.6rem }
+  .home-link { font-size:1.15rem; margin-top:22px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #l0eyes { transform-origin:0px -3px; animation:blink 4.8s infinite }
+  .board { transform-origin:0px -25px; animation:offer 4s ease-in-out infinite }
+  .floating-heart { transform-origin:0 0; animation:love 3.5s ease-in-out infinite }
+}
+@keyframes blink { 0%,60%,65%,100% { transform:scaleY(1) } 62.5% { transform:scaleY(.07) } }
+@keyframes offer { 0%,100% {transform:translateY(0) rotate(-3deg)} 50% { transform:translateY(-4px) rotate(2deg) } }
+@keyframes love { 0%,100% {transform:translateY(0) rotate(6deg)} 50% { transform:translateY(-9px) rotate(-6deg) } }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none !important; transition:none !important }
+  #confettiCanvasFrothland { display:none }
+}
+.section-title { color:#215e55; margin:0 auto .32em; font:535 clamp(1.15rem,2.2vw,1.63rem)/1.25 var(--display); text-wrap:balance; max-width:95% }
+:lang(zh) .section-title { font-weight:650; line-height:1.5 }
+.home-link { min-height:46px; font-size:clamp(1.09rem,2.15vw,1.45rem); padding-inline:1.24em }
+h1 { font-size:clamp(1.68rem, min(7.5vw, 6vh), 3.45rem) }
+@media (prefers-reduced-motion:no-preference) {
+  .dot { animation:bob 1.65s ease-in-out infinite }
+  .dot:nth-child(2) { animation-delay:.16s }
+  .dot:nth-child(3) { animation-delay:.32s }
+}
+@keyframes bob { 0%,44%,100% { transform:translateY(0) } 22% { transform:translateY(-7px) } }
 </style>
+
 <style>
-@media (max-width:640px) {
-  
-  .hero h1 { overflow-wrap:anywhere; text-wrap:balance }
+@media (max-width:360px) {
+  .home-link { font-size:1.08rem; padding-inline:.65em }
+  .language { padding-inline:7px }
 }
 </style>
 </head>
 <body>
-<canvas id="starfield"></canvas>
-<div class="scripture-cloud" id="scriptureCloud" aria-hidden="true"></div>
+<canvas id="confettiCanvasFrothland" aria-hidden="true"></canvas>
+<div class="scripture-wall" aria-hidden="true">
+    <span class="big clear" style="--x:2%;--y:5%;--w:420px;--s:46px;--r:-8deg;--o:.15;--c:#285b38;">The LORD is my shepherd — Psalm 23:1</span>
+    <span style="--x:54%;--y:4%;--w:520px;--s:28px;--r:5deg;--o:.17;--c:#9a6b24;">Let not your heart be troubled — John 14:1</span>
+    <span class="soft" style="--x:23%;--y:12%;--w:370px;--s:22px;--r:-2deg;--o:.13;--c:#6b7654;">I am the way, the truth, and the life — John 14:6</span>
+    <span class="big" style="--x:72%;--y:13%;--w:420px;--s:40px;--r:-10deg;--o:.13;--c:#315f42;">God is love — 1 John 4:8</span>
+    <span style="--x:6%;--y:22%;--w:390px;--s:24px;--r:7deg;--o:.16;--c:#a16f25;">The light shineth in darkness — John 1:5</span>
+    <span class="soft" style="--x:41%;--y:20%;--w:460px;--s:21px;--r:-6deg;--o:.12;--c:#345c3b;">Come unto me, all ye that labour — Matthew 11:28</span>
+    <span style="--x:78%;--y:25%;--w:360px;--s:20px;--r:4deg;--o:.18;--c:#7d6234;">Be still, and know that I am God — Psalm 46:10</span>
+    <span class="big clear" style="--x:12%;--y:34%;--w:520px;--s:36px;--r:-4deg;--o:.13;--c:#245334;">The truth shall make you free — John 8:32</span>
+    <span style="--x:58%;--y:35%;--w:460px;--s:24px;--r:8deg;--o:.15;--c:#a17228;">The joy of the LORD is your strength — Nehemiah 8:10</span>
+    <span class="soft" style="--x:1%;--y:45%;--w:360px;--s:19px;--r:11deg;--o:.14;--c:#4e6b45;">I will never leave thee, nor forsake thee — Hebrews 13:5</span>
+    <span class="big" style="--x:66%;--y:47%;--w:520px;--s:42px;--r:-7deg;--o:.11;--c:#315f42;">Walk by faith — 2 Corinthians 5:7</span>
+    <span style="--x:33%;--y:50%;--w:400px;--s:22px;--r:2deg;--o:.15;--c:#8a662f;">Cast all your care upon him — 1 Peter 5:7</span>
+    <span style="--x:7%;--y:58%;--w:440px;--s:26px;--r:-9deg;--o:.15;--c:#946726;">Blessed are the peacemakers — Matthew 5:9</span>
+    <span class="soft" style="--x:49%;--y:61%;--w:420px;--s:21px;--r:6deg;--o:.13;--c:#3f6742;">My grace is sufficient for thee — 2 Corinthians 12:9</span>
+    <span style="--x:76%;--y:63%;--w:360px;--s:22px;--r:-3deg;--o:.16;--c:#7c5b2d;">Pray without ceasing — 1 Thessalonians 5:17</span>
+    <span class="big clear" style="--x:18%;--y:72%;--w:590px;--s:38px;--r:4deg;--o:.12;--c:#254f33;">Love one another — John 13:34</span>
+    <span style="--x:56%;--y:75%;--w:470px;--s:23px;--r:-8deg;--o:.16;--c:#a56f24;">The peace of God shall keep your hearts — Philippians 4:7</span>
+    <span class="soft" style="--x:5%;--y:83%;--w:410px;--s:20px;--r:7deg;--o:.13;--c:#566d44;">Thy word is a lamp unto my feet — Psalm 119:105</span>
+    <span class="big" style="--x:70%;--y:85%;--w:430px;--s:34px;--r:3deg;--o:.12;--c:#2f6540;">Rejoice evermore — 1 Thessalonians 5:16</span>
 
-<main class="page">
-  <nav class="topbar">
-    <a class="brand" href="/">
-      <span class="brand-mark">✦</span>
-      <span>Frothland</span>
+    <span style="--x:31%;--y:2%;--w:340px;--s:18px;--r:12deg;--o:.12;--c:#7f6b3e;">The LORD is good — Nahum 1:7</span>
+    <span style="--x:86%;--y:6%;--w:300px;--s:17px;--r:-14deg;--o:.13;--c:#466b40;">Fear not: for I am with thee — Isaiah 41:10</span>
+    <span class="soft" style="--x:15%;--y:17%;--w:310px;--s:17px;--r:14deg;--o:.11;--c:#946c2d;">Seek ye first the kingdom of God — Matthew 6:33</span>
+    <span style="--x:63%;--y:18%;--w:310px;--s:18px;--r:-12deg;--o:.13;--c:#4d7448;">The LORD shall fight for you — Exodus 14:14</span>
+    <span class="big soft" style="--x:-2%;--y:30%;--w:360px;--s:31px;--r:-18deg;--o:.10;--c:#315f42;">Peace be unto you — John 20:19</span>
+    <span style="--x:29%;--y:30%;--w:350px;--s:18px;--r:9deg;--o:.13;--c:#8d6128;">Let all things be done with charity — 1 Corinthians 16:14</span>
+    <span style="--x:86%;--y:38%;--w:340px;--s:19px;--r:16deg;--o:.14;--c:#3f6340;">The Lord is my helper — Hebrews 13:6</span>
+    <span class="soft" style="--x:17%;--y:48%;--w:330px;--s:17px;--r:-15deg;--o:.12;--c:#98712f;">A new heart also will I give you — Ezekiel 36:26</span>
+    <span style="--x:46%;--y:43%;--w:330px;--s:18px;--r:13deg;--o:.13;--c:#557345;">The Lord bless thee, and keep thee — Numbers 6:24</span>
+    <span class="big soft" style="--x:2%;--y:68%;--w:360px;--s:30px;--r:13deg;--o:.10;--c:#a17228;">He restoreth my soul — Psalm 23:3</span>
+    <span style="--x:38%;--y:68%;--w:310px;--s:18px;--r:-12deg;--o:.13;--c:#335c39;">Let your light so shine — Matthew 5:16</span>
+    <span style="--x:82%;--y:72%;--w:300px;--s:18px;--r:10deg;--o:.15;--c:#8d642b;">Ask, and it shall be given you — Matthew 7:7</span>
+    <span class="soft" style="--x:27%;--y:88%;--w:360px;--s:18px;--r:-9deg;--o:.12;--c:#4c6d43;">Mercy and truth are met together — Psalm 85:10</span>
+    <span style="--x:51%;--y:91%;--w:340px;--s:17px;--r:7deg;--o:.13;--c:#9a702e;">The LORD is nigh unto all them — Psalm 145:18</span>
+    <span class="big soft" style="--x:83%;--y:92%;--w:370px;--s:30px;--r:-11deg;--o:.10;--c:#2d5b3b;">Hope thou in God — Psalm 42:11</span>
+  </div>
+
+  <div class="aura one"></div>
+  <div class="aura two"></div>
+  <div class="aura three"></div>
+
+<div class="home">
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="Frothland home">
+      <svg class="back" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>
+      <svg viewBox="0 0 52 46" aria-hidden="true" fill="none" stroke-linecap="round">
+        <path d="M6 34a20 20 0 0 1 40 0Z" fill="#ffca47"/>
+        <path d="M26 5v28M17 14h18" stroke="#1b3352" stroke-width="5.4"/>
+        <path d="m5 16 4 3M13 7l3 4M39 7l-3 4M47 16l-4 3" stroke="#e56d38" stroke-width="3.2"/>
+        <path d="M1 32Q17 21 45 38Q13 45 1 32" fill="#21836e"/>
+        <path d="M8 39Q34 24 51 31Q40 47 8 39" fill="#1b4670"/>
+      </svg>
+      Frothland
     </a>
-    <a class="back" href="/">Back to Home</a>
-  </nav>
+    <button type="button" class="language" id="langBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c5 5 5 14 0 19-5-5-5-14 0-19Z"/></svg>
+      <span data-en="中文 / English" data-zh="English / 中文">中文 / English</span>
+    </button>
+  </header>
+  <main>
+    <div class="letter">
+      <svg class="messenger" viewBox="-153 -239 306 260" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="fleece" x1="0.78" y1="0.08" x2="0.36" y2="1.0"><stop offset="0" stop-color="#fffcea" stop-opacity="1"/><stop offset="0.44" stop-color="#fff6de" stop-opacity="1"/><stop offset="0.82" stop-color="#f2d5ae" stop-opacity="1"/><stop offset="1" stop-color="#cc9d7a" stop-opacity="1"/></linearGradient><linearGradient id="tuft" x1="0.78" y1="0.08" x2="0.36" y2="1.0"><stop offset="0" stop-color="#fffef6" stop-opacity="1"/><stop offset="0.65" stop-color="#fff7de" stop-opacity="1"/><stop offset="1" stop-color="#efd0a9" stop-opacity="1"/></linearGradient><linearGradient id="bellgold" x1="0.78" y1="0.08" x2="0.36" y2="1.0"><stop offset="0" stop-color="#fffa9f" stop-opacity="1"/><stop offset="0.5" stop-color="#ffd439" stop-opacity="1"/><stop offset="1" stop-color="#d4861e" stop-opacity="1"/></linearGradient><radialGradient id="shade" ><stop offset="0" stop-color="#3b4c14" stop-opacity="0.74"/><stop offset="0.65" stop-color="#4c5919" stop-opacity="0.49"/><stop offset="1" stop-color="#677935" stop-opacity="0"/></radialGradient><linearGradient id="skin0" x1="0.78" y1="0.08" x2="0.36" y2="1.0"><stop offset="0" stop-color="#ffe9c9" stop-opacity="1"/><stop offset="0.67" stop-color="#ffe9c9" stop-opacity="1"/><stop offset="1" stop-color="#f4c79c" stop-opacity="1"/></linearGradient></defs>
+        <circle cx="0" cy="-100" r="108" fill="#ffefc5"/>
+        <path fill="#eeaa30" d="M-120-122Q-119-104-101-103Q-119-102-120-83Q-121-102-139-103Q-121-104-120-122M109-87Q111-71 125-70Q111-69 109-53Q108-68 93-70Q108-71 109-87"/>
+        <path d="M-94-165l-13-12m24 2-4-15m-17 39-16-2" stroke="#f08a54" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g transform="translate(91 -184) rotate(15)">
+          <g class="floating-heart"><path d="M0 19C-7 12-28-2-19-15Q-9-26 0-13C8-26 25-20 22-6Q20 4 0 19Z" fill="#ed604d"/><path d="M-15-8q1-6 6-5" stroke="#fff5da" stroke-linecap="round" stroke-width="3.6" fill="none"/></g>
+        </g>
+        <g id="l0" transform="translate(0 0)" opacity="1" stroke="#56392e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8">
+  <g id="l0shadow" transform="translate(-9.15 1) rotate(-4) scale(0.999 0.969)" opacity="0.997" stroke="none">
+    <ellipse rx="119" ry="19" fill="url(#shade)"/>
+    <ellipse rx="76" ry="8" fill="url(#shade)" opacity=".62"/>
+  </g>
+  <g id="l0lift" transform="translate(0 -0.485) rotate(0) scale(1 1)" opacity="1">
+    <g id="l0leg0" transform="translate(-58.194 -29.515) rotate(0.498) scale(1 1)" opacity="1" ><path fill="#f2d2b2" stroke-width="3.35" d="M-10-2 Q-13 16-10 27C-9 35 9 35 10 28Q14 12 10-2Z"/>
+<path fill="#66443b" stroke-width="2.4" d="M-10 23Q-3 20 0 25Q5 21 10 24L10 28C9 35-9 35-10 27Z"/>
+</g><g id="l0leg1" transform="translate(-33.806 -30.324) rotate(-0.498) scale(1 1)" opacity="1" ><path fill="#ffe9c9" stroke-width="3.35" d="M-10-2 Q-13 16-10 27C-9 35 9 35 10 28Q14 12 10-2Z"/>
+<path fill="#66443b" stroke-width="2.4" d="M-10 23Q-3 20 0 25Q5 21 10 24L10 28C9 35-9 35-10 27Z"/>
+</g><g id="l0leg2" transform="translate(58.194 -30.324) rotate(-0.498) scale(1 1)" opacity="1" ><path fill="#f2d2b2" stroke-width="3.35" d="M-10-2 Q-13 16-10 27C-9 35 9 35 10 28Q14 12 10-2Z"/>
+<path fill="#66443b" stroke-width="2.4" d="M-10 23Q-3 20 0 25Q5 21 10 24L10 28C9 35-9 35-10 27Z"/>
+</g><g id="l0leg3" transform="translate(33.806 -29.515) rotate(0.498) scale(1 1)" opacity="1" ><path fill="#ffe9c9" stroke-width="3.35" d="M-10-2 Q-13 16-10 27C-9 35 9 35 10 28Q14 12 10-2Z"/>
+<path fill="#66443b" stroke-width="2.4" d="M-10 23Q-3 20 0 25Q5 21 10 24L10 28C9 35-9 35-10 27Z"/>
+</g>
+    <g id="l0body" transform="translate(0 -1.38) rotate(-1.063) scale(1 0.99)" opacity="1">
+            <path fill="url(#fleece)" d="M-50-100Q-31-126-7-109Q13-128 34-110Q59-118 66-96Q89-94 86-69Q99-55 86-41Q87-23 64-21Q56-4 33-14Q16-1 0-11Q-20 2-36-11Q-63-3-70-24Q-92-26-86-48Q-101-65-83-79Q-82-103-50-100Z"/>
+<path d="M-83-54Q-71-31-55-41Q-39-23-21-34Q-7-18 10-28Q34-17 42-35Q58-28 68-42L81-60Q91-48 81-41Q82-26 61-26Q55-9 34-19Q18-5 1-16Q-18-5-35-16Q-61-8-66-29Q-85-29-83-54" stroke="none" fill="#dfb180" opacity=".37"/>
+<path fill="none" stroke="#b6835d" stroke-width="2.3" opacity=".59" d="M-71-52q-4 11 10 9m7 14q5 11 17 6m93-6q11 2 12-9M30-19q10-2 8-10M-80-69q2-10 9-9M60-82q11-8 15 4"/>
+<path fill="none" stroke="#fffbe4" stroke-width="5.5" d="M48-94q15-8 20 6q12 0 11 12M-76-62q-1-9 6-10" opacity=".9"/>
 
-  <section class="hero">
-    <div>
-      <div class="kicker"><span class="kicker-dot"></span>Worship beyond geography</div>
-      <h1>Online Worship Groups Anytime</h1>
-      <p class="lead">A global worship gateway for believers who want to sing, read, listen, and gather across different time zones.</p>
-      <div class="cta-row">
-        <a class="btn" href="#pathway">Open the Pathway</a>
-        <a class="quiet-link" href="/">Return to the gathering</a>
-      </div>
-    </div>
-
-    <aside class="visual" aria-label="Online Worship Groups Anytime visual">
-      <div class="orbit"></div>
-      <div class="orbit two"></div>
-      <div class="orbit three"></div>
-      <span class="beacon b1"></span>
-      <span class="beacon b2"></span>
-      <span class="beacon b3"></span>
-      <span class="beacon b4"></span>
-      <span class="beacon b5"></span>
-      <div class="symbol">🎶</div>
-
-      <div class="signal-panel">
-        <h2>Worship Rhythm</h2>
-        <div class="signal-line" style="--d:0.00s"><b>Open</b><span>A room becomes a chapel.</span></div>
-<div class="signal-line" style="--d:0.16s"><b>Sing</b><span>Scattered voices become one sound.</span></div>
-<div class="signal-line" style="--d:0.32s"><b>Offer</b><span>Creativity becomes worship.</span></div>
-        <p class="verse">“Let everything that hath breath praise the LORD.” — Psalm 150:6</p>
-      </div>
-    </aside>
-  </section>
-
-  <section class="mission-grid">
-    
-        <article class="mission-card" style="--d:0.00s">
-          <span class="num">01</span>
-          <h3>Open rooms</h3>
-          <p>Simple spaces for worship, Scripture reading, listening, and quiet reflection.</p>
-        </article>
+      <g id="l0front" opacity="1">
+        <g id="l0scarf" transform="translate(7.147 -72.281) rotate(-0.91) scale(1 1)" opacity="1">
+          <g id="l0tie" transform="translate(-32 1) rotate(-3.636) scale(1 0.93)" opacity="1">
+            <path d="M3-3Q-18-2-33-9Q-44-13-59-6L-50-1L-61 9Q-41 11-31 5L0 9Z" fill="#ee5746" stroke-width="3"/>
+            <path d="M-37-7l-3 15m10-14-3 11" stroke="#fff1ac" stroke-width="3"/>
+          </g>
+          <path d="M-53-13Q-4 6 53-15L46 3Q26 15 1 17Q-27 16-48 4Z" stroke-width="3" fill="#ee5746"/>
+          <path d="M-36 3Q-11 14 3 12M31 5l8-3" stroke="#a73827" fill="none" stroke-width="4.5"/>
+          <g id="l0bell" transform="translate(0.894 8) rotate(-5.054) scale(1 1)" opacity="1" stroke-width="2.8">
+            <path d="M-5-7v5h10v-6Z" fill="#ef9a16"/>
+            <circle r="12" cy="7" fill="url(#bellgold)"/>
+            <path d="M-8 4q0-4 5-5" stroke="#fff8c0" stroke-width="2.8" fill="none"/>
+            <path d="M0 1v12M-4 5h8" stroke="#855030" stroke-width="2.5"/>
+          </g>
+        </g>
+      </g>
+      <g id="l0head" transform="translate(9.163 -112.281) rotate(-2.166) scale(1 1)" opacity="1">
+        <g id="l0el" transform="translate(-50 -24) rotate(-0.609) scale(-1 1)" opacity="1" ><path fill="#e6a774" d="M-1-9C11-21 36-19 52 0C61 12 50 20 40 23C19 30 1 12-4 6Z"/>
+<path fill="#eda48e" stroke="none" d="M9 2Q28-6 48 10Q26 34 9 2"/>
+<path fill="none" stroke="#ffc6a3" stroke-width="3.6" d="M23 5q7-2 15 4"/>
+</g><g id="l0er" transform="translate(50 -24) rotate(-0.391) scale(1 1)" opacity="1" ><path fill="#e6a774" d="M-1-9C11-21 36-19 52 0C61 12 50 20 40 23C19 30 1 12-4 6Z"/>
+<path fill="#eda48e" stroke="none" d="M9 2Q28-6 48 10Q26 34 9 2"/>
+<path fill="none" stroke="#ffc6a3" stroke-width="3.6" d="M23 5q7-2 15 4"/>
+</g>
+        <path fill="url(#fleece)" d="M-61-22C-73-9-66 7-61 11Q-66 31-44 35Q-32 53-14 45Q1 56 14 45Q37 51 46 35Q68 33 63 9Q73-3 62-27Q53-60-9-57Q-60-54-61-22Z"/>
+        <g id="l0face" transform="translate(2.682 0) rotate(0) scale(0.966 1)" opacity="1">
+          <path fill="url(#skin0)" stroke-width="3.1" d="M-51 3C-51-31-31-47 1-45C31-45 52-25 51 2C51 24 31 39 0 39C-33 39-52 25-51 3Z"/>
+          <path d="M-47-6C-37-14-31-12-24-17Q-18-8-8-12Q5-2 14-14Q27-11 35-20L44-14Q28-48-18-40Q-45-29-47-6" fill="#c4825c" stroke="none" opacity=".22"/>
+          <g fill="#fa9079" stroke="none" opacity=".7">
+            <ellipse cx="-33" cy="11" rx="10" ry="6.3"/>
+            <ellipse cx="33" cy="11" rx="10" ry="6.3"/>
+          </g>
+          <path d="M-37 10l2-3m4 5 2-3m58 1 2-3m4 5 2-3" stroke="#ffe3c6" stroke-width="1.9"/>
+          <g id="l0eyes"><g transform="translate(-21 -3)">
+      <ellipse rx="6.7" ry="9.8" fill="#382827" stroke="none"/>
+      <ellipse cx="1.3" cy="-4.5" rx="2.7" ry="2.6" fill="#fffdf7" stroke="none"/>
+      <circle cx="-1.8" cy="3.9" r="1.45" fill="#ffe9ab" stroke="none"/>
+    </g><g transform="translate(21 -3)">
+      <ellipse rx="6.7" ry="9.8" fill="#382827" stroke="none"/>
+      <ellipse cx="1.3" cy="-4.5" rx="2.7" ry="2.6" fill="#fffdf7" stroke="none"/>
+      <circle cx="-1.8" cy="3.9" r="1.45" fill="#ffe9ab" stroke="none"/>
+    </g></g>
+          
+          <g stroke-width="2.85">
+            <path d="M-5 6Q0 3 5 6C5 9 1 11 0 11C-2 11-5 9-5 6Z" fill="#8c5147" stroke-width="1.8"/>
+            <g id="l0smile" opacity="1"><path d="M-10 14Q-5 20 0 14Q5 20 10 14M0 11V14" fill="none"/></g>
+            <g id="l0sing" opacity="0">
+              <path d="M-9 14Q1 17 9 14Q8 28 0 27Q-8 27-9 14Z" fill="#823d3d" stroke-width="2.3"/>
+              <path d="M-6 22Q0 18 6 22Q0 30-6 22Z" fill="#ff9e8d" stroke="none"/>
+            </g>
+          </g>
+        </g>
         
-
-        <article class="mission-card" style="--d:0.08s">
-          <span class="num">02</span>
-          <h3>Time-zone bridges</h3>
-          <p>Different worship windows can serve different parts of the world.</p>
-        </article>
-        
-
-        <article class="mission-card" style="--d:0.16s">
-          <span class="num">03</span>
-          <h3>Creative offering</h3>
-          <p>Music, video, poetry, design, and testimony can all become gifts.</p>
-        </article>
-        
-  </section>
-
-  <section class="pathway" id="pathway">
-    <div class="path-title">
-      <h2>How this page works</h2>
-      <p>This page is built as a future-ready doorway: clear enough for visitors, beautiful enough to feel alive, and structured enough to become a real ministry workflow later.</p>
-    </div>
-    <ol class="steps">
-      <li><span>01</span><strong>Select a room</strong><em>Worship, reading, quiet reflection, or testimony.</em></li>
-<li><span>02</span><strong>Join the rhythm</strong><em>Recurring sessions create a simple shared pattern.</em></li>
-<li><span>03</span><strong>Offer your gift</strong><em>Music, design, reading, prayer, or technical support.</em></li>
-    </ol>
-  </section>
-
-  <section class="final">
-    <div>
-      <h2>Worship can cross oceans.</h2>
-      <p>This page is a living chapel: not limited by building, country, or schedule. It is designed for scattered voices becoming one sound.</p>
+        <g id="l0tuft">
+          <path fill="url(#tuft)" d="M-60-23Q-78-42-56-53Q-55-72-34-70Q-21-87-4-74Q18-89 29-71Q51-76 55-55Q73-49 63-31Q53-21 40-27Q33-13 17-19Q2-4-14-20Q-29-12-39-25Q-49-16-60-23Z"/>
+          <path d="M-49-51Q-43-66-31-61Q-24-76-11-65M21-61Q41-69 46-50" fill="none" stroke="#fff" stroke-width="5.8"/>
+          <path d="M-19-40C-18-56 3-59 8-46C12-33-3-29-6-38Q-6-44 0-42M27-32Q36-31 39-39M-51-39Q-50-30-40-32" stroke="#c49467" stroke-width="2.9" fill="none"/>
+          
+        </g>
+      </g>
       
-    </div>
-    <div class="seal" aria-hidden="true"></div>
-  </section>
+    </g>
+  </g>
+</g>
+        <g class="board" stroke="#603e30" stroke-linejoin="round" stroke-width="3.2">
+  <rect x="-50" y="-59" width="100" height="58" rx="9" fill="#edaf59"/>
+  <rect x="-50" y="-61" width="100" height="55" rx="9" fill="#ffdf9f"/>
+  <rect x="-43" y="-54" width="86" height="41" rx="5" fill="#285852" stroke="#8c5034" stroke-width="2.5"/>
+  <g fill="#fff3cd" stroke="none">
+    <circle class="dot" cx="-20" cy="-33" r="5.6"/>
+    <circle class="dot" cx="0" cy="-33" r="5.6"/>
+    <circle class="dot" cx="20" cy="-33" r="5.6"/>
+  </g>
+  <path fill="#ffe4be" d="M-49-43Q-65-47-63-33Q-60-21-49-23L-40-30Q-35-37-49-43ZM49-43Q65-47 63-33Q60-21 49-23L40-30Q35-37 49-43Z"/>
+</g>
 
-  <footer>Gather the scattered into one.</footer>
-</main>
-
+      </svg>
+      <p class="section-title" data-en="Online worship groups anytime" data-zh="随时的线上聚会敬拜小组">Online worship groups anytime</p>
+<h1><span class="accent"><span data-en="In development" data-zh="正在开发制作">In development</span><svg viewBox="0 0 320 19" aria-hidden="true"><path d="M6 13Q149 -3 314 10" fill="none" stroke="#ffba2e" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
+<a href="/" class="home-link">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M4 12h17"/></svg>
+  <span data-en="Back to home" data-zh="返回首页">Back to home</span>
+</a>
+</div>
+  </main>
+</div>
 <script>
-  const canvas = document.getElementById("starfield");
-  const ctx = canvas.getContext("2d");
-  let stars = [];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let frame;
+  const root=document.documentElement;
+  document.getElementById('langBtn').addEventListener('click', () => {
+    const next=root.lang==='en'?'zh':'en';
+    root.lang=next==='zh'?'zh-CN':'en';
+    document.querySelectorAll('[data-en][data-zh]').forEach(el=>{el.textContent=el.dataset[next]});
+    document.title=(next==='zh'?'随时的线上聚会敬拜小组 · 正在开发制作':'Online worship groups anytime · In development')+' | Frothland';
+    document.querySelector('.wordmark').setAttribute('aria-label',next==='zh'?'返回首页':'Frothland home');
+  });
+  (function () {
+    const canvas = document.getElementById('confettiCanvasFrothland');
+    if (!canvas) return;
 
-  function resize() {
-    canvas.width = window.innerWidth * devicePixelRatio;
-    canvas.height = window.innerHeight * devicePixelRatio;
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-    stars = Array.from({ length: Math.min(110, Math.floor(window.innerWidth / 10)) }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      r: Math.random() * 1.7 + .4,
-      vx: (Math.random() - .5) * .22,
-      vy: (Math.random() - .5) * .22,
-      a: Math.random() * .55 + .25
-    }));
-  }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-  function draw() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    for (const s of stars) {
-      s.x += s.vx;
-      s.y += s.vy;
-      if (s.x < 0) s.x = window.innerWidth;
-      if (s.x > window.innerWidth) s.x = 0;
-      if (s.y < 0) s.y = window.innerHeight;
-      if (s.y > window.innerHeight) s.y = 0;
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(255,255,255,${s.a})`;
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
+    const colours = [
+      '#ff4f9a', '#ffcf33', '#38d9ff', '#39f59f', '#b878ff',
+      '#ff8a3d', '#fff06a', '#00b7ff', '#ff5d6c', '#62ffda',
+      '#ffb703', '#fb5607', '#8338ec', '#3a86ff', '#06d6a0'
+    ];
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let pieces = [];
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let frameId;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    for (let i = 0; i < stars.length; i++) {
-      for (let j = i + 1; j < stars.length; j++) {
-        const a = stars[i], b = stars[j];
-        const dx = a.x - b.x, dy = a.y - b.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 120) {
-          ctx.strokeStyle = `rgba(255,255,255,${(1 - dist / 120) * .12})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
+    function makePiece(initial) {
+      const size = 2.5 + Math.random() * 4.5;
+      return {
+        x: Math.random() * width,
+        y: initial ? Math.random() * height : -30 - Math.random() * height * 0.35,
+        w: size * (0.65 + Math.random() * 1.1),
+        h: size * (0.8 + Math.random() * 1.8),
+        colour: colours[Math.floor(Math.random() * colours.length)],
+        speed: 0.55 + Math.random() * 1.4,
+        sway: 0.5 + Math.random() * 1.6,
+        spin: (Math.random() - 0.5) * 0.10,
+        angle: Math.random() * Math.PI * 2,
+        phase: Math.random() * Math.PI * 2,
+        type: Math.floor(Math.random() * 4),
+        alpha: 0.62 + Math.random() * 0.22
+      };
+    }
+
+    function resetPieces() {
+      pieces = [];
+      const targetCount = width < 720 ? 55 : 110;
+      for (let i = 0; i < targetCount; i++) {
+        pieces.push(makePiece(true));
       }
     }
-    if (!reducedMotion.matches) frame = requestAnimationFrame(draw);
-  }
 
-  function redraw() {
-    cancelAnimationFrame(frame);
-    resize();
-    draw();
-  }
-  redraw();
-  window.addEventListener("resize", redraw);
-  reducedMotion.addEventListener("change", redraw);
+    function drawPiece(p) {
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = p.colour;
+      ctx.shadowColor = 'rgba(255,255,255,0.45)';
+      ctx.shadowBlur = 1.5;
 
-  const verses = [
-    "Let your light shine before others.",
-    "The light shines in the darkness.",
-    "Where two or three gather.",
-    "Be strong and courageous.",
-    "Love one another.",
-    "Pray without ceasing.",
-    "Grace is sufficient.",
-    "Faith, hope, and love remain.",
-    "A city on a hill cannot be hidden.",
-    "Peace I leave with you."
-  ];
+      if (p.type === 0) {
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      } else if (p.type === 1) {
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(p.w, p.h) / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.type === 2) {
+        ctx.beginPath();
+        ctx.moveTo(0, -p.h / 2);
+        ctx.lineTo(p.w / 2, p.h / 2);
+        ctx.lineTo(-p.w / 2, p.h / 2);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        if (typeof ctx.roundRect === 'function') {
+          ctx.beginPath();
+          ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, Math.min(p.w, p.h) / 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+      }
 
-  const cloud = document.getElementById("scriptureCloud");
-  for (let i = 0; i < 42; i++) {
-    const span = document.createElement("span");
-    span.textContent = verses[i % verses.length];
-    span.style.left = Math.random() * 110 + "vw";
-    span.style.top = Math.random() * 110 + "vh";
-    span.style.fontSize = (Math.random() * 1.4 + .75).toFixed(2) + "rem";
-    span.style.animationDuration = (Math.random() * 22 + 24).toFixed(1) + "s";
-    span.style.animationDelay = (-Math.random() * 32).toFixed(1) + "s";
-    span.style.setProperty("--r", (Math.random() * 28 - 14).toFixed(1) + "deg");
-    cloud.appendChild(span);
-  }
+      ctx.restore();
+    }
 
-  document.querySelectorAll(".mission-card").forEach(card => {
-    card.addEventListener("pointermove", event => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", ((event.clientX - rect.left) / rect.width) * 100 + "%");
-      card.style.setProperty("--my", ((event.clientY - rect.top) / rect.height) * 100 + "%");
-    });
-  });
+    function frame(time) {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const p of pieces) {
+        p.phase += 0.018;
+        p.y += p.speed;
+        p.x += Math.sin(p.phase) * p.sway;
+        p.angle += p.spin;
+
+        if (p.y > height + 40 || p.x < -80 || p.x > width + 80) {
+          Object.assign(p, makePiece(false));
+          p.y = -20;
+        }
+
+        drawPiece(p);
+      }
+
+      frameId = requestAnimationFrame(frame);
+    }
+    function start() {
+      cancelAnimationFrame(frameId);
+      if (motion.matches || document.hidden) return;
+      resize();
+      resetPieces();
+      frameId = requestAnimationFrame(frame);
+    }
+    start();
+    window.addEventListener('resize',start);
+    document.addEventListener('visibilitychange',start);
+    motion.addEventListener('change', start);
+  })();
 </script>
 </body>
 </html>
