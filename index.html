@@ -602,6 +602,29 @@ h1 {
   .card:is(:hover,:focus-visible),.card:is(:hover,:focus-visible) .icon { transform:none }
 }
 </style>
+<style>
+@media (max-width: 640px), (pointer: coarse) {
+  .wordmark, .verse-nav { min-height:44px }
+  .story-controls button { width:44px; height:44px; padding:11px }
+  .story-controls input { height:44px; touch-action:pan-y }
+  .guestbook-large-line a, .contact-line a, .instagram-bottom-link {
+    display:inline-block; min-height:44px; max-width:100%; line-height:1.35; padding-block:9px;
+  }
+  .pasture[data-wide] .story-controls {
+    padding-bottom:max(10px,env(safe-area-inset-bottom));
+    padding-left:max(10px,env(safe-area-inset-left));
+    padding-right:max(10px,env(safe-area-inset-right));
+  }
+}
+@supports not (height:100dvh) {
+  .pasture[data-wide] { height:100% }
+  .pasture[data-wide] .scene { width:min(100vw,150vh) }
+}
+@media (max-width:360px) {
+  .card h2 { overflow-wrap:anywhere }
+  .story-controls input { margin-inline:4px }
+}
+</style>
 </head>
 <body>
 <canvas id="confettiCanvasFrothland" aria-hidden="true"></canvas>
