@@ -806,6 +806,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   @media (max-width: 640px) {
+    .cta-row a.quiet-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 6px; }
+    a { touch-action: manipulation; }
     .topbar {
       align-items: flex-start;
       flex-direction: column;
@@ -849,10 +851,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 </style>
 <style>
-@media (max-width:640px), (pointer:coarse) {
-  .quiet-link { display:inline-flex; align-items:center; min-height:44px; padding-block:6px }
-  a { touch-action:manipulation }
-}
 @media (max-width:640px) {
   
   .hero h1 { overflow-wrap:anywhere; text-wrap:balance }

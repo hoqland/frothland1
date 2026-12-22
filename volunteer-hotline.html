@@ -369,7 +369,9 @@ h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013
 .email span { overflow-wrap:anywhere }
 .email:is(:hover,:focus-visible) { background:#ffcf60; transform:translateY(-3px) }
 .email:active { transform:translateY(2px) }
-@media(max-width:640px) {
+@media (max-width: 640px) {
+  .masthead .wordmark { min-height: 44px; }
+  .letter .email { min-height: 44px; }
   .wordmark { font-size:clamp(1.18rem,5.7vw,1.65rem); gap:5px }
   .language { font-size:.93rem; padding-inline:12px; gap:5px }
   .letter { padding-inline:12px }
@@ -403,9 +405,6 @@ h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013
 }
 </style>
 <style>
-@media (max-width:640px), (pointer:coarse) {
-  .wordmark, .email { min-height:44px }
-}
 @media (max-width:360px) {
   .email { font-size:1.08rem; padding-inline:.65em }
   .language { padding-inline:7px }
