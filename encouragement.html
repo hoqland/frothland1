@@ -146,8 +146,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     overflow-wrap: anywhere;
     -webkit-text-size-adjust: 100%;
     background:
-      radial-gradient(circle at 18% 16%, color-mix(in srgb, var(--a) 17%, transparent), transparent 30%),
-      radial-gradient(circle at 84% 18%, color-mix(in srgb, var(--b) 16%, transparent), transparent 32%),
+      radial-gradient(circle at 18% 16%, color-mix(in srgb, var(--a) 28%, transparent), transparent 30%),
+      radial-gradient(circle at 84% 18%, color-mix(in srgb, var(--b) 26%, transparent), transparent 32%),
       radial-gradient(circle at 52% 92%, color-mix(in srgb, var(--c) 22%, transparent), transparent 38%),
       linear-gradient(135deg, var(--bg0), var(--bg1) 48%, #02030a 100%);
   }
@@ -171,7 +171,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     inset: -20%;
     z-index: 0;
     pointer-events: none;
-    opacity: .4;
+    opacity: .58;
     filter: blur(46px);
     background:
       conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--a) 18%, transparent), transparent, color-mix(in srgb, var(--b) 18%, transparent), transparent);
@@ -187,7 +187,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    opacity: .44;
+    opacity: .78;
   }
 
   .scripture-cloud {
@@ -196,7 +196,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     z-index: 1;
     pointer-events: none;
     overflow: hidden;
-    opacity: .055;
+    opacity: .19;
     font-family: Georgia, "Times New Roman", serif;
   }
 
@@ -330,6 +330,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     margin-bottom: 24px;
   }
 
+  .hero > div:first-child, .brand, footer {
+    text-shadow: 0 2px 4px #060d21, 0 0 12px #060d21;
+  }
+  .hero .btn { text-shadow: none }
   .hero > *, .pathway > *, .final > *, .mission-grid > * {
     min-width: 0;
   }

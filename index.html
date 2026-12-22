@@ -135,7 +135,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+
   font: 500 1.125rem/1.52 var(--reading);
   -webkit-text-size-adjust: 100%;
 }
@@ -152,12 +152,168 @@ h1,h2,.wordmark,.verse-copy,.quote,.instagram-bottom-link,.heaven-label {
   line-height: 1.12;
 }
 svg { display: block; overflow: visible }
-.home { position: relative; isolation: isolate; overflow: clip }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255,255,255,0.95) 0 9%, transparent 34%),
+      radial-gradient(circle at 15% 20%, rgba(255, 219, 183, 0.52), transparent 31%),
+      radial-gradient(circle at 88% 16%, rgba(205, 231, 196, 0.52), transparent 28%),
+      linear-gradient(180deg, #fffaf1 0%, #fff4e5 38%, #f5e0c5 100%);
+    overflow-x: hidden;
+  }
+
+  body {
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle, rgba(255, 255, 255, 0.72) 0 1px, transparent 1.8px),
+      radial-gradient(circle, rgba(204, 151, 68, 0.18) 0 1px, transparent 1.9px);
+    background-size: 72px 72px, 118px 118px;
+    background-position: 0 0, 28px 46px;
+    animation: starDrift 28s linear infinite;
+    opacity: 0.8;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: auto -10% -14% -10%;
+    height: 42vh;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.85), transparent 55%),
+      linear-gradient(180deg, transparent, rgba(251, 231, 196, 0.72) 52%, rgba(255, 249, 237, 0.95));
+    filter: blur(1px);
+  }
+
+  @keyframes starDrift {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-72px, 72px, 0); }
+  }
+
+  .aura {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 999px;
+    filter: blur(42px);
+    opacity: 0.58;
+    mix-blend-mode: multiply;
+    animation: floatAura 15s ease-in-out infinite;
+  }
+
+  .aura.one {
+    width: 470px;
+    height: 470px;
+    left: -180px;
+    top: 190px;
+    background: rgba(245, 185, 139, 0.5);
+  }
+
+  .aura.two {
+    width: 520px;
+    height: 520px;
+    right: -210px;
+    top: 120px;
+    background: rgba(190, 224, 177, 0.56);
+    animation-delay: -6s;
+  }
+
+  .aura.three {
+    width: 420px;
+    height: 420px;
+    left: 40%;
+    bottom: -220px;
+    background: rgba(246, 210, 139, 0.45);
+    animation-delay: -10s;
+  }
+
+  @keyframes floatAura {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(26px, -24px, 0) scale(1.06); }
+  }
+
+  .scripture-wall {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .scripture-wall span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    max-width: var(--w);
+    font-size: var(--s);
+    line-height: 1.08;
+    transform: rotate(var(--r));
+    color: rgba(4, 87, 145, 0.72);
+    opacity: clamp(0.34, calc(var(--o) * 3.25), 0.68);
+    font-family: "Avenir Next", "Helvetica Neue", Arial, system-ui, sans-serif;
+    font-weight: 850;
+    letter-spacing: -0.035em;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.72), 0 0 10px rgba(180,241,255,0.62);
+    mix-blend-mode: multiply;
+    user-select: none;
+    white-space: normal;
+  }
+
+  .scripture-wall span.big {
+    opacity: clamp(0.38, calc(var(--o) * 3.45), 0.72);
+    font-weight: 950;
+  }
+  @media (max-width: 720px) {
+    .scripture-wall span {
+      font-size: calc(var(--s) * 0.62);
+      max-width: min(var(--w), 76vw);
+    }
+  }
+.home { position: relative; z-index: 3; overflow: clip }
+.wordmark, #home-title {
+  paint-order: stroke fill;
+  -webkit-text-stroke: .107em #fffdf6;
+  text-shadow: 0 2px 2px #fffdf6;
+}
+#home-title {
+  width: fit-content;
+  max-width: 100%;
+  position: relative;
+  isolation: isolate;
+}
+#home-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -.05em .1em -.12em;
+  border-radius: 2em;
+  background: rgba(255,253,247,.84);
+  filter: blur(.28em);
+}
+:lang(zh) #home-title { -webkit-text-stroke-width: .07em }
+.wordmark svg { -webkit-text-stroke: 0 }
+.verse-strip, .quote, .bottom-contact-section {
+  background: rgba(255,253,247,.94);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: 28px;
+}
+
 #confettiCanvasFrothland {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: -1;
+  z-index: 2;
 }
 .masthead {
   display: flex;
@@ -195,13 +351,7 @@ svg { display: block; overflow: visible }
 .language svg { width: 1.2em; stroke: currentColor; stroke-width: 1.8; fill: none }
 .language:hover,.verse-nav:hover { border-color: #286b66; background: #edfcf6 }
 .hero { position: relative; text-align: center; padding: clamp(20px,2.1vw,32px) 0 0 }
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: -3;
-  inset: -160px 0 0;
-  background: linear-gradient(#e2f6ff 2%,#f1faff 45%,#fff0cf 92%);
-}
+
 h1 {
   padding-inline: .42em;
   margin: auto;
@@ -215,25 +365,25 @@ h1 {
 .rays { position: absolute; width: .52em; right: -.54em; top: .02em; pointer-events:none }
 :lang(zh) h1 { font-size: clamp(2.1rem,5.1vw,4.55rem); line-height: 1.26; font-weight: 800; letter-spacing: .025em }
 :lang(zh) .card h2 { font-weight: 750; line-height: 1.32 }
-.landscape { width: 100%; position: absolute; bottom: -1px; left: 0; z-index: -2; pointer-events: none }
-.sky-art { position: absolute; width: min(100%,1500px); height: 100%; left: 50%; transform: translateX(-50%); top:0; pointer-events: none; z-index: -2 }
-.sun { position: absolute; width: 11.6%; top: 21%; left: 7.8% }
-.cloud { width: 14%; position: absolute; top: 41%; left: 3% }
-.birds { position: absolute; right: 4.4%; top: 20%; width: 16% }
-.bloom { position: absolute; width: 11%; bottom: 3.5%; left: 7.5% }
-.bloom.right { bottom: 4%; left: auto; right: 7%; width: 13.5% }
+
+
+
+
+
+
+
 .video-stage {
   padding: clamp(5px,.58vw,9px);
   background: #fffefa;
   border-radius: clamp(22px,2.55vw,39px);
-  width: min(58%,790px);
+  width: min(54%,730px);
   margin: clamp(28px,3.1vw,45px) auto 0;
   box-shadow: 0 15px 28px -12px #394a4342, 0 2px 4px #27504712;
 }
 .local-video {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: auto 1118 / 720;
   object-fit: contain;
   border-radius: clamp(17px,2vw,31px);
   background: #192e49;
@@ -243,9 +393,9 @@ h1 {
   grid-template-columns: 44px minmax(0,1fr) 44px;
   align-items: center;
   gap: 14px;
-  width: min(790px,94%);
-  margin: 0 auto;
-  padding: 24px 0 30px;
+  width: min(730px,94%);
+  margin: 24px auto 32px;
+  padding: 16px 22px;
 }
 .verse-copy {
   font-size: clamp(1.32rem,2.05vw,1.72rem);
@@ -304,7 +454,8 @@ h1 {
   line-height: 1.23;
   font-weight: 500;
   text-align: center;
-  margin: clamp(58px,7vw,90px) auto;
+  margin: clamp(32px,4vw,56px) auto;
+  padding: 32px 6%;
 }
 .quote small { margin-top: 1em; font-size: 1.05rem }
 .heart { margin: 0 auto 19px; width: 1.8em }
@@ -312,7 +463,7 @@ h1 {
 .guestbook-section h2 { font-size: clamp(1.8rem,3.2vw,2.6rem) }
 .guestbook-large-line { font-size: 1.3rem; margin-top: 14px; font-weight: 600 }
 .guestbook-large-line a { color: #922e24; font-family: var(--display); font-weight: 550; font-size:1.18em }
-.bottom-contact-section { display:flex; justify-content:space-between; align-items:center; gap:18px; padding: 45px 2% 54px; flex-wrap:wrap }
+.bottom-contact-section { display:flex; justify-content:space-between; align-items:center; gap:18px; padding: 26px 3%; margin: 24px auto 38px; flex-wrap:wrap }
 .instagram-bottom-link { color: #a73535; font-size: clamp(1.85rem,3.1vw,2.75rem); text-decoration-thickness: 2px }
 .contact-line { margin-top: 12px; font-weight: 650; overflow-wrap: anywhere }
 .contact-note { font-size: 1rem; font-weight:500; color:#42546a; display:inline-block }
@@ -324,42 +475,42 @@ h1 {
   .card { grid-template-columns: 46px minmax(0,1fr); gap: 13px; align-items: start }
   .card-arrow { display:none }
   .video-stage { width: 65% }
-  .sun { left: 3.8% }
-  .birds { right: 1%; width: 15% }
-  .bloom { left: 3% }
-  .bloom.right { right: 2% }
+
+
+
+
 }
 @media (max-width: 760px) {
   .stage { grid-template-columns: 1fr }
   .cards { grid-template-rows: auto }
   .card { grid-template-columns: 50px minmax(0,1fr) 20px; align-items: center }
   .card-arrow { display:block }
-  .bottom-contact-section { justify-content: center; text-align: center; padding: 32px 0 }
+  .bottom-contact-section { justify-content: center; text-align: center; padding: 26px 8px }
   .contact-note { display: block; margin-top: 5px }
   .video-stage { width: 82% }
-  .sun { top: 13%; left: 1%; width: 9% }
-  .cloud { width: 10%; top: 26%; left: -2% }
-  .birds { top: 13%; width: 10%; right: 1% }
-  .bloom,.bloom.right { width:9%; left:0 }
-  .bloom.right { left:auto; right:0 }
-  .landscape { width:135%; left:-17% }
+
+
+
+
+
+
 }
 @media (max-width: 640px) {
   .masthead { width: 91% }
   .wordmark { font-size: clamp(1.23rem,5.8vw,1.65rem); gap: 5px }
   .language { font-size: .93rem; padding-inline: 12px; gap: 5px }
-  h1 { font-size: clamp(2.05rem,9.25vw,3.45rem); line-height:1.06 }
+  h1 { font-size: clamp(1.9rem,9.05vw,3.45rem); line-height:1.06 }
   .title-end { display: table; margin: 0 auto }
   :lang(zh) h1 { font-size: clamp(1.78rem,8vw,2.8rem) }
   :lang(zh) .title-end { display: inline-block }
   .hero { padding-top: 25px }
-  .sun { width: 13%; left: 5%; top: 24% }
-  .cloud { top: 34%; left:2%; width:14% }
-  .birds { width: 16%; top: 24%; right: 4% }
-  .bloom { display:none }
+
+
+
+
   .video-stage { width: 93%; margin-top: 27px }
-  .landscape { width: 175%; left: -36% }
-  .verse-strip { width: 93%; gap: 8px; padding-block: 22px 24px }
+
+  .verse-strip { width: 93%; gap: 8px; margin: 16px auto 22px; padding: 13px 4px }
   .verse-copy { font-size: 1.22rem }
   .verse-ref { font-size: .94rem }
   .card { border-radius: 21px; padding: 20px 17px; gap: 12px }
@@ -382,17 +533,14 @@ h1 {
   .card h2 { font-size: 1.29rem }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .sun-rays { transform-origin: 50% 50%; animation: spin 54s linear infinite }
-  .cloud,.birds { animation: drift 7s ease-in-out infinite alternate }
-  .birds { animation-delay:-4s }
+
+
+
   .underline path { stroke-dasharray: 1; animation: draw .72s ease-out both }
-  .bloom { transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite alternate }
-  .bloom.right { animation-delay:-3s }
+
+
 }
-@keyframes spin { to { transform: rotate(360deg) } }
-@keyframes drift { to { transform: translate(5px,-7px) } }
 @keyframes draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
-@keyframes sway { from { transform:rotate(-2deg) } to { transform:rotate(3deg) } }
 @media (prefers-reduced-motion:reduce) {
   *, *::before,*::after { animation:none !important; transition:none !important }
   #confettiCanvasFrothland { display:none }
@@ -401,8 +549,50 @@ h1 {
 </style>
 </head>
 <body>
+<canvas id="confettiCanvasFrothland" aria-hidden="true"></canvas>
+<div class="scripture-wall" aria-hidden="true">
+    <span class="big clear" style="--x:2%;--y:5%;--w:420px;--s:46px;--r:-8deg;--o:.15;--c:#285b38;">The LORD is my shepherd — Psalm 23:1</span>
+    <span style="--x:54%;--y:4%;--w:520px;--s:28px;--r:5deg;--o:.17;--c:#9a6b24;">Let not your heart be troubled — John 14:1</span>
+    <span class="soft" style="--x:23%;--y:12%;--w:370px;--s:22px;--r:-2deg;--o:.13;--c:#6b7654;">I am the way, the truth, and the life — John 14:6</span>
+    <span class="big" style="--x:72%;--y:13%;--w:420px;--s:40px;--r:-10deg;--o:.13;--c:#315f42;">God is love — 1 John 4:8</span>
+    <span style="--x:6%;--y:22%;--w:390px;--s:24px;--r:7deg;--o:.16;--c:#a16f25;">The light shineth in darkness — John 1:5</span>
+    <span class="soft" style="--x:41%;--y:20%;--w:460px;--s:21px;--r:-6deg;--o:.12;--c:#345c3b;">Come unto me, all ye that labour — Matthew 11:28</span>
+    <span style="--x:78%;--y:25%;--w:360px;--s:20px;--r:4deg;--o:.18;--c:#7d6234;">Be still, and know that I am God — Psalm 46:10</span>
+    <span class="big clear" style="--x:12%;--y:34%;--w:520px;--s:36px;--r:-4deg;--o:.13;--c:#245334;">The truth shall make you free — John 8:32</span>
+    <span style="--x:58%;--y:35%;--w:460px;--s:24px;--r:8deg;--o:.15;--c:#a17228;">The joy of the LORD is your strength — Nehemiah 8:10</span>
+    <span class="soft" style="--x:1%;--y:45%;--w:360px;--s:19px;--r:11deg;--o:.14;--c:#4e6b45;">I will never leave thee, nor forsake thee — Hebrews 13:5</span>
+    <span class="big" style="--x:66%;--y:47%;--w:520px;--s:42px;--r:-7deg;--o:.11;--c:#315f42;">Walk by faith — 2 Corinthians 5:7</span>
+    <span style="--x:33%;--y:50%;--w:400px;--s:22px;--r:2deg;--o:.15;--c:#8a662f;">Cast all your care upon him — 1 Peter 5:7</span>
+    <span style="--x:7%;--y:58%;--w:440px;--s:26px;--r:-9deg;--o:.15;--c:#946726;">Blessed are the peacemakers — Matthew 5:9</span>
+    <span class="soft" style="--x:49%;--y:61%;--w:420px;--s:21px;--r:6deg;--o:.13;--c:#3f6742;">My grace is sufficient for thee — 2 Corinthians 12:9</span>
+    <span style="--x:76%;--y:63%;--w:360px;--s:22px;--r:-3deg;--o:.16;--c:#7c5b2d;">Pray without ceasing — 1 Thessalonians 5:17</span>
+    <span class="big clear" style="--x:18%;--y:72%;--w:590px;--s:38px;--r:4deg;--o:.12;--c:#254f33;">Love one another — John 13:34</span>
+    <span style="--x:56%;--y:75%;--w:470px;--s:23px;--r:-8deg;--o:.16;--c:#a56f24;">The peace of God shall keep your hearts — Philippians 4:7</span>
+    <span class="soft" style="--x:5%;--y:83%;--w:410px;--s:20px;--r:7deg;--o:.13;--c:#566d44;">Thy word is a lamp unto my feet — Psalm 119:105</span>
+    <span class="big" style="--x:70%;--y:85%;--w:430px;--s:34px;--r:3deg;--o:.12;--c:#2f6540;">Rejoice evermore — 1 Thessalonians 5:16</span>
+
+    <span style="--x:31%;--y:2%;--w:340px;--s:18px;--r:12deg;--o:.12;--c:#7f6b3e;">The LORD is good — Nahum 1:7</span>
+    <span style="--x:86%;--y:6%;--w:300px;--s:17px;--r:-14deg;--o:.13;--c:#466b40;">Fear not: for I am with thee — Isaiah 41:10</span>
+    <span class="soft" style="--x:15%;--y:17%;--w:310px;--s:17px;--r:14deg;--o:.11;--c:#946c2d;">Seek ye first the kingdom of God — Matthew 6:33</span>
+    <span style="--x:63%;--y:18%;--w:310px;--s:18px;--r:-12deg;--o:.13;--c:#4d7448;">The LORD shall fight for you — Exodus 14:14</span>
+    <span class="big soft" style="--x:-2%;--y:30%;--w:360px;--s:31px;--r:-18deg;--o:.10;--c:#315f42;">Peace be unto you — John 20:19</span>
+    <span style="--x:29%;--y:30%;--w:350px;--s:18px;--r:9deg;--o:.13;--c:#8d6128;">Let all things be done with charity — 1 Corinthians 16:14</span>
+    <span style="--x:86%;--y:38%;--w:340px;--s:19px;--r:16deg;--o:.14;--c:#3f6340;">The Lord is my helper — Hebrews 13:6</span>
+    <span class="soft" style="--x:17%;--y:48%;--w:330px;--s:17px;--r:-15deg;--o:.12;--c:#98712f;">A new heart also will I give you — Ezekiel 36:26</span>
+    <span style="--x:46%;--y:43%;--w:330px;--s:18px;--r:13deg;--o:.13;--c:#557345;">The Lord bless thee, and keep thee — Numbers 6:24</span>
+    <span class="big soft" style="--x:2%;--y:68%;--w:360px;--s:30px;--r:13deg;--o:.10;--c:#a17228;">He restoreth my soul — Psalm 23:3</span>
+    <span style="--x:38%;--y:68%;--w:310px;--s:18px;--r:-12deg;--o:.13;--c:#335c39;">Let your light so shine — Matthew 5:16</span>
+    <span style="--x:82%;--y:72%;--w:300px;--s:18px;--r:10deg;--o:.15;--c:#8d642b;">Ask, and it shall be given you — Matthew 7:7</span>
+    <span class="soft" style="--x:27%;--y:88%;--w:360px;--s:18px;--r:-9deg;--o:.12;--c:#4c6d43;">Mercy and truth are met together — Psalm 85:10</span>
+    <span style="--x:51%;--y:91%;--w:340px;--s:17px;--r:7deg;--o:.13;--c:#9a702e;">The LORD is nigh unto all them — Psalm 145:18</span>
+    <span class="big soft" style="--x:83%;--y:92%;--w:370px;--s:30px;--r:-11deg;--o:.10;--c:#2d5b3b;">Hope thou in God — Psalm 42:11</span>
+  </div>
+
+  <div class="aura one"></div>
+  <div class="aura two"></div>
+  <div class="aura three"></div>
+
 <div class="home">
-  <canvas id="confettiCanvasFrothland" aria-hidden="true"></canvas>
   <header class="masthead">
     <a class="wordmark" href="/" aria-label="Frothland">
       <svg viewBox="0 0 52 46" aria-hidden="true" fill="none" stroke-linecap="round">
@@ -422,57 +612,6 @@ h1 {
   <main>
     <section class="hero" aria-labelledby="home-title">
       <h1 id="home-title"><span data-en="Gather the scattered" data-zh="把失散的">Gather the scattered</span> <span class="title-end"><span data-en="into one" data-zh="聚集起来">into one</span><svg class="underline" aria-hidden="true" viewBox="0 0 240 24" fill="none"><path d="M6 15Q111 -2 234 13" stroke="#ffb92c" stroke-width="9" stroke-linecap="round" pathLength="1"/></svg><svg class="rays" aria-hidden="true" viewBox="0 0 42 45" fill="none"><path d="m5 20 5-14m6 21 16-14m-10 25 15-2" stroke="#ef7952" stroke-width="5.6" stroke-linecap="round"/></svg></span></h1>
-      <svg class="landscape" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 105Q92 92 235 201T702 245T1160 150Q1310 85 1440 55V360H0" fill="#c8e4db"/>
-        <path d="M0 172C200 250 290 90 566 164L800 252C1120 218 1261 122 1440 177V360H0" fill="#a7d7bc"/>
-        <path d="M0 170Q120 152 334 280L923 330Q1299 244 1440 119V360H0" fill="#82c7a4"/>
-        <path d="M0 240Q182 321 390 258L1110 315Q1306 172 1440 226V360H0" fill="#c8df90"/>
-        <path d="M0 280Q120 250 278 303T694 314T1150 294Q1310 317 1440 250V360H0" fill="#ecedac"/>
-        <g fill="none" stroke="#589878" stroke-width="3.8" stroke-linecap="round">
-          <path d="m41 236-5-9m12 9 4-14m1290-2-4-12m10 9 6-11m-1112-6-4-9m11 10 4-12M1380 161l-3-7m9 6 4-10M24 278l-5-7m11 6 5-7"/>
-        </g>
-        <g fill="#fffcdf">
-          <circle cx="105" cy="257" r="5"/><circle cx="123" cy="264" r="3"/><circle cx="226" cy="230" r="4"/><circle cx="206" cy="227" r="3"/>
-          <circle cx="1406" cy="236" r="5"/><circle cx="1425" cy="241" r="3.5"/><circle cx="1211" cy="278" r="4"/><circle cx="1197" cy="283" r="3.6"/>
-        </g>
-        <path d="M0 317Q180 296 356 330Q701 376 1138 321Q1334 291 1440 311V360H0Z" fill="#fffaf0"/>
-      </svg>
-      <div class="sky-art" aria-hidden="true">
-        <svg viewBox="0 0 140 140" class="sun">
-          <g class="sun-rays" stroke="#ffb126" stroke-width="6.5" stroke-linecap="round">
-            <path d="M70 5v13m0 104v13M5 70h13m104 0h13M37.5 13.7 44 25M96 115l6.5 11.3M13.7 37.5 25 44M115 96l11.3 6.5M37.5 126.3 44 115M96 25l6.5-11.3M13.7 102.5 25 96M115 44l11.3-6.5"/>
-          </g>
-          <circle cx="70" cy="70" r="42.5" fill="#ffcd48"/>
-          <g transform="rotate(-7 70 70)" fill="none" stroke="#663925" stroke-width="4.5" stroke-linecap="round">
-            <path d="M49 66q4-10 10 0m22 0q5-10 10 0M61 78q8 12 18 0"/>
-            <path d="M44 75h6m40 0h6" stroke="#fa9263" stroke-width="7"/>
-          </g>
-        </svg>
-        <svg viewBox="0 0 170 55" class="cloud"><path d="M21 51C-7 51 0 18 29 26C38-5 89-8 98 22C108 7 136 12 138 30C162 20 184 49 153 51Z" fill="#fffefa"/><path d="M26 51H150" stroke="#d1e8ec" stroke-width="4" stroke-linecap="round"/></svg>
-        <svg viewBox="0 0 190 155" class="birds" fill="none" stroke="#335c79" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 76Q26 72 38 86Q42 69 58 65M87 23Q100 17 112 31Q117 13 136 9M142 80Q152 77 159 87Q164 75 174 75"/>
-          <path d="M42 145C23 145 16 124 44 122C42 105 67 97 79 111C93 77 133 92 136 119C158 113 170 145 143 145Z" fill="white" stroke="none"/>
-        </svg>
-        <svg viewBox="0 0 144 138" class="bloom">
-          <g fill="none" stroke="#236b59" stroke-width="5.2" stroke-linecap="round"><path d="M67 124Q67 80 43 47M84 124Q83 102 106 71"/></g>
-          <path d="M62 115Q31 112 19 88Q52 84 62 115M69 105Q64 83 84 71Q92 88 69 105M87 121Q95 96 129 101Q116 123 87 121" fill="#38896c"/>
-          <g transform="rotate(-14 43 45)">
-            <path d="M34 32C31 7 57 7 53 32C75 17 86 43 60 47C84 63 59 78 49 58C41 86 18 68 33 53C9 61 6 31 34 32" fill="#ff8568"/>
-            <circle cx="44" cy="44" r="10" fill="#ffdb56"/>
-          </g>
-          <path d="M104 61C100 45 120 47 116 62C133 59 129 77 115 72C117 88 99 86 104 73C89 73 91 55 104 61" fill="#fffdf3"/>
-          <circle cx="110" cy="67" r="6" fill="#ffb031"/>
-        </svg>
-        <svg viewBox="0 0 179 148" class="bloom right">
-          <path d="M75 133Q81 103 47 76M94 130Q95 75 123 44M103 129Q136 107 145 80" fill="none" stroke="#267769" stroke-width="5" stroke-linecap="round"/>
-          <path d="M98 112Q65 92 81 59Q105 77 98 112M67 131Q24 127 17 100Q48 99 67 131M110 130Q138 106 171 115Q145 143 110 130M103 94Q124 91 129 68Q106 73 103 94" fill="#38896c"/>
-          <path d="M47 83C22 86 20 63 25 53L39 61Q41 48 47 45Q55 49 57 61L68 54Q69 81 47 83" fill="#9982df"/>
-          <path d="M116 29C111 3 141 6 133 31C154 17 168 46 142 46C159 66 129 75 126 53C112 74 92 54 112 44C87 36 99 14 116 29" fill="#fffdf1"/>
-          <circle cx="125" cy="39" r="11" fill="#ffb92e"/>
-          <path d="M143 69C139 56 157 58 154 71C171 67 166 86 153 80C150 96 136 88 141 78C127 73 136 62 143 69" fill="#ff8161"/>
-          <circle cx="148" cy="74" r="5" fill="#ffe181"/>
-        </svg>
-      </div>
       <div class="video-stage">
         <video
               class="video-iframe local-video"
@@ -796,7 +935,11 @@ h1 {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const colours = ['#ff7b5a','#ffac18','#29a884','#4393d6','#9476db'];
+    const colours = [
+      '#ff4f9a', '#ffcf33', '#38d9ff', '#39f59f', '#b878ff',
+      '#ff8a3d', '#fff06a', '#00b7ff', '#ff5d6c', '#62ffda',
+      '#ffb703', '#fb5607', '#8338ec', '#3a86ff', '#06d6a0'
+    ];
 
     let width = 0;
     let height = 0;
@@ -824,19 +967,19 @@ h1 {
         w: size * (0.65 + Math.random() * 1.1),
         h: size * (0.8 + Math.random() * 1.8),
         colour: colours[Math.floor(Math.random() * colours.length)],
-        speed: 0.32 + Math.random() * .62,
-        sway: 0.3 + Math.random() * .62,
+        speed: 0.55 + Math.random() * 1.4,
+        sway: 0.5 + Math.random() * 1.6,
         spin: (Math.random() - 0.5) * 0.10,
         angle: Math.random() * Math.PI * 2,
         phase: Math.random() * Math.PI * 2,
         type: Math.floor(Math.random() * 4),
-        alpha: 0.46 + Math.random() * 0.25
+        alpha: 0.62 + Math.random() * 0.22
       };
     }
 
     function resetPieces() {
       pieces = [];
-      const targetCount = width < 720 ? 20 : 46;
+      const targetCount = width < 720 ? 55 : 110;
       for (let i = 0; i < targetCount; i++) {
         pieces.push(makePiece(true));
       }
@@ -891,9 +1034,7 @@ h1 {
           p.y = -20;
         }
 
-        // Reserve the central reading area for text and the video.
-        const margin = width < 720 ? .11 : .22;
-        if (p.x < width * margin || p.x > width * (1-margin)) drawPiece(p);
+        drawPiece(p);
       }
 
       frameId = requestAnimationFrame(frame);
