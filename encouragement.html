@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Encouragement from afar · In development | Frothland</title>
-<meta name="robots" content="noindex,follow" />
+<title>Bear One Another’s Burdens · Practical Christian Support | Frothland</title>
+<meta name="robots" content="index,follow" />
+<meta name="description" content="Ask for help or support someone through illness, homelessness or a difficult day. Offer companionship, supplies, practical resources or support through reviewed fundraising pages." />
 <link rel="canonical" href="https://frothland.com/encouragement.html" />
 <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 <style>
@@ -411,6 +412,10 @@ h1 { font-size:clamp(1.68rem, min(7.5vw, 6vh), 3.45rem) }
 select.language{display:inline-block;flex:none;max-width:8rem;cursor:pointer;padding-inline:12px;color:inherit}
 html:lang(ja) body{font-family:'Fredoka','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,system-ui,sans-serif}
 html:lang(ja) .scripture-wall span{word-break:keep-all;overflow-wrap:anywhere}
+.letter .messenger {width:clamp(110px,19vh,165px)}
+.letter h1{font-size:clamp(1.8rem,4vw,3rem);text-wrap:balance}.care-body,.care-note{margin:28px auto 0;max-width:515px;font-size:clamp(1rem,2vw,1.2rem);line-height:1.6;font-weight:450;text-wrap:pretty}.care-note{margin-top:22px;font-size:.96rem;color:#475d62}.care-actions{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.letter .care-link{margin:0;font-size:clamp(1.08rem,2.6vw,1.4rem);min-height:46px}.letter .care-link:first-child{background:#256653;color:white;box-shadow:0 4px 0 #154a3a}.letter .care-back{font-size:1rem;margin-top:12px;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:450px){.care-actions{gap:10px}.letter .care-link{font-size:1.04rem}}
 </style>
 
 <style>
@@ -592,8 +597,14 @@ html:lang(ja) .scripture-wall span{word-break:keep-all;overflow-wrap:anywhere}
 
       </svg>
       <p class="section-title" data-en="Encouragement from afar" data-zh="远方的鼓励和陪伴" data-ja="遠くから届く励まし">Encouragement from afar</p>
-<h1><span class="accent"><span data-en="In development" data-zh="正在开发制作" data-ja="準備中">In development</span><svg viewBox="0 0 320 19" aria-hidden="true"><path d="M6 13Q149 -3 314 10" fill="none" stroke="#ffba2e" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
-<a href="/" class="home-link">
+<h1><span class="accent"><span data-en="Bear one another’s burdens" data-zh="彼此担当" data-ja="互いの重荷を担い合う">Bear one another’s burdens</span><svg viewBox="0 0 320 19" aria-hidden="true"><path d="M6 13Q149 -3 314 10" fill="none" stroke="#ffba2e" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
+<p class="care-body" data-en="When someone is ill, needs a meal or has nowhere to sleep, a visit, a ride or a warm blanket can help." data-zh="病了，有人陪你去看医生。饿了，有人送来一顿热饭。今晚无处可去，有人帮你寻找落脚的地方。" data-ja="通院の付き添い、温かい食事、今夜過ごせる場所探し。今できることから助け合いましょう。">When someone is ill, needs a meal or has nowhere to sleep, a visit, a ride or a warm blanket can help.</p>
+<div class="care-actions">
+<a href="https://frothland-care.mutedboat4096.chatgpt.site/?lang=en&amp;view=ask" class="home-link care-link"><span data-en="Ask for help" data-zh="我需要帮助" data-ja="助けを求める">Ask for help</span></a>
+<a href="https://frothland-care.mutedboat4096.chatgpt.site/?lang=en&amp;view=board" class="home-link care-link"><span data-en="Offer help" data-zh="我愿意帮忙" data-ja="手を貸す">Offer help</span></a>
+</div>
+<p class="care-note" data-en="Requests are reviewed. Pledges, money received and spending are shown separately. Frothland does not handle funds." data-zh="求助经审核后公开，承诺、到账和支出分开记录。Frothland 不经手资金。" data-ja="依頼は審査後に掲載し、申出額、入金額、支出額を分けて表示します。Frothland は資金を預かりません。">Requests are reviewed. Pledges, money received and spending are shown separately. Frothland does not handle funds.</p>
+<a href="/" class="home-link care-back">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M4 12h17"/></svg>
   <span data-en="Back to home" data-zh="返回首页" data-ja="ホームへ戻る">Back to home</span>
 </a>
@@ -625,6 +636,7 @@ html:lang(ja) .scripture-wall span{word-break:keep-all;overflow-wrap:anywhere}
       url.searchParams.set('lang',code);
       history.replaceState(null,'',url.pathname+url.search+url.hash);
     }
+    document.querySelectorAll('.care-link').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',code);a.href=u.href;});
     const hostLink=document.getElementById('hostLogin');
     if(hostLink){const url=new URL(hostLink.href);url.searchParams.set('lang',code==='zh'?'zh':'en');hostLink.href=url.href;}
     document.querySelectorAll('a[href^="/"], a[href$=".html"]').forEach(a=>{
@@ -635,7 +647,7 @@ html:lang(ja) .scripture-wall span{word-break:keep-all;overflow-wrap:anywhere}
       }
     });
   }
-  function language(code,persist){applyLanguage(code,persist);document.title=["Encouragement from afar · In development | Frothland","远方的鼓励和陪伴 · 正在开发制作 | Frothland","遠くから届く励まし · 準備中 | Frothland"][['en','zh','ja'].indexOf(code)];document.querySelector('.wordmark').setAttribute('aria-label',{en:'Frothland home',zh:'返回首页',ja:'ホームへ戻る'}[code]);}
+  function language(code,persist){applyLanguage(code,persist);document.title=["Bear One Another’s Burdens · Practical Christian Support | Frothland","彼此担当 · 全球基督徒互助 | Frothland","互いの重荷を担い合う · クリスチャンの支え合い | Frothland"][['en','zh','ja'].indexOf(code)];document.querySelector('.wordmark').setAttribute('aria-label',{en:'Frothland home',zh:'返回首页',ja:'ホームへ戻る'}[code]);}
   language(initialLanguage(),true);
   document.getElementById('langBtn').addEventListener('change',e=>language(e.target.value,true));
   (function () {
