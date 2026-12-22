@@ -380,11 +380,24 @@ h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013
 .email:is(:hover,:focus-visible) { background:#cef0e4 }
 .contact-options a:is(:hover,:focus-visible) { transform:translateY(-2px) }
 .contact-options a:active { transform:translateY(2px) }
-.availability { margin:24px auto 0; color:#45576b; font:500 1rem/1.45 var(--reading); text-wrap:balance }
+.call-notes {
+  margin:clamp(21px,3vh,28px) auto 0;
+  width:fit-content;
+  max-width:100%;
+  display:grid;
+  gap:6px;
+  color:#21584e;
+  font:500 clamp(1rem,1.7vw,1.12rem)/1.4 var(--reading);
+  text-align:start;
+}
+.call-notes p { display:flex; align-items:flex-start; gap:.52em; margin:0; text-wrap:pretty }
+.call-notes svg { width:1.13em; height:1.13em; flex:none; margin-top:.13em; color:#18725f }
+.availability { margin:16px auto 0; color:#45576b; font:500 1rem/1.45 var(--reading); text-wrap:balance }
 @media (max-width: 680px) {
   .contact-options { flex-direction:column; width:min(100%,325px); gap:14px }
   .contact-options a { min-height:49px; font-size:clamp(1.05rem,5.1vw,1.25rem); padding:.55em .75em }
-  .availability { font-size:.94rem; margin-top:21px }
+  .call-notes { max-width:325px; gap:8px }
+  .availability { font-size:.94rem; margin-top:14px }
   .messenger { width:clamp(112px,21svh,180px) }
   main { padding:22px 0 35px }
   .letter { padding-block:clamp(18px,3svh,30px) 25px }
@@ -597,7 +610,7 @@ h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013
         <span class="accent"><span data-en="call or write to us." data-zh="可以打给我们或写信。">call or write to us.</span><svg viewBox="0 0 320 19" aria-hidden="true"><path d="M6 13Q149 -3 314 10" fill="none" stroke="#ffba2e" stroke-width="8" stroke-linecap="round"/></svg></span>
       </h1>
 <div class="contact-options">
-  <a class="voice" href="https://bcall.us/24" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank">
+  <a class="voice" href="https://bcall.us/24" aria-describedby="call-privacy call-mic" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
       <path d="M5 3h3l2 5-2.3 2.2a15.7 15.7 0 0 0 6.1 6.1L16 14l5 2v3c0 1.1-.9 2-2 2A17.5 17.5 0 0 1 3 5c0-1.1.9-2 2-2Z"/>
       <path d="M14 3a8 8 0 0 1 7 7m-7-3.4a4 4 0 0 1 3.4 3.4"/>
@@ -608,6 +621,20 @@ h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7L21 6"/></svg>
         <span>future@frothland.com</span>
       </a>
+</div>
+<div class="call-notes">
+  <p id="call-privacy">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2.5C9 4.6 6.4 5.3 3.7 5.6v5.6c0 4.6 3.4 8.4 8.3 10.4 4.9-2 8.3-5.8 8.3-10.4V5.6C17.6 5.3 15 4.6 12 2.5Z"/><path d="m8.4 11.8 2.4 2.4 4.9-5"/>
+    </svg>
+    <span data-en="Call from your browser without sharing your phone number." data-zh="无需提供手机号，可直接在浏览器拨打。">Call from your browser without sharing your phone number.</span>
+  </p>
+  <p id="call-mic">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10.5v.5a7 7 0 0 0 14 0v-.5M12 18v4m-3.5 0h7"/>
+    </svg>
+    <span data-en="Check that your mic is connected and allow access when prompted." data-zh="请确认麦克风已连接，并允许浏览器使用。">Check that your mic is connected and allow access when prompted.</span>
+  </p>
 </div>
 <p class="availability" data-en="If we’re unavailable, you can email us. For emergencies, contact local emergency services." data-zh="如果暂时无人接听，欢迎写信给我们。遇到紧急情况，请联系当地紧急救援服务。">If we’re unavailable, you can email us. For emergencies, contact local emergency services.</p>
 
