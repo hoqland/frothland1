@@ -1,3 +1,18 @@
+User-agent: Baiduspider
+User-agent: Baiduspider-image
+User-agent: Baiduspider-video
+User-agent: Baiduspider-news
+User-agent: Sogou web spider
+User-agent: Sogou inst spider
+User-agent: Sogou Pic Spider
+User-agent: Sogou News Spider
+User-agent: 360Spider
+User-agent: HaosouSpider
+User-agent: YisouSpider
+User-agent: Bytespider
+User-agent: ToutiaoSpider
+Disallow: /
+
 User-agent: *
 Allow: /
 
