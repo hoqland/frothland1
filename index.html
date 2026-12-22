@@ -143,7 +143,7 @@ button { color: inherit; font: inherit; cursor: pointer }
 :focus-visible { outline: 3px solid #1248a4; outline-offset: 5px }
 ::selection { background: #ffe18b; color: #132946 }
 h1,h2,p,figure { margin: 0 }
-h1,h2,.wordmark,.verse-copy,.quote,.instagram-bottom-link,.heaven-label {
+h1,h2,.wordmark,.verse-copy,.quote,.heaven-label {
   font-family: var(--display);
   font-weight: 570;
   text-wrap: balance;
@@ -533,8 +533,7 @@ h1 {
 .guestbook-large-line { font-size: 1.3rem; margin-top: 14px; font-weight: 600 }
 .guestbook-large-line a { color: #922e24; font-family: var(--display); font-weight: 550; font-size:1.18em }
 .bottom-contact-section { display:flex; justify-content:space-between; align-items:center; gap:18px; padding: 26px 3%; margin: 24px auto 38px; flex-wrap:wrap }
-.instagram-bottom-link { color: #a73535; font-size: clamp(1.85rem,3.1vw,2.75rem); text-decoration-thickness: 2px }
-.contact-line { margin-top: 12px; font-weight: 650; overflow-wrap: anywhere }
+.contact-line { font-weight: 650; overflow-wrap: anywhere }
 .contact-note { font-size: 1rem; font-weight:500; color:#42546a; display:inline-block }
 .heaven-map { width: 154px; position: relative; text-align: center; flex-shrink:0 }
 .heaven-label { position:absolute; left:0; right:0; bottom:12px; font-size:1.5rem }
@@ -607,7 +606,7 @@ h1 {
   .wordmark, .verse-nav { min-height:44px }
   .story-controls button { width:44px; height:44px; padding:11px }
   .story-controls input { height:44px; touch-action:pan-y }
-  .guestbook-large-line a, .contact-line a, .instagram-bottom-link {
+  .guestbook-large-line a, .contact-line a {
     display:inline-block; min-height:44px; max-width:100%; line-height:1.35; padding-block:9px;
   }
   .pasture[data-wide] .story-controls {
@@ -1323,9 +1322,8 @@ h1 {
       <p class="guestbook-large-line">Visit the <a href="/guestbook">Guestbook</a></p>
     </section>
 
-    <section class="bottom-contact-section" aria-label="Instagram and contact information">
+    <section class="bottom-contact-section" aria-label="Contact information">
       <div class="bottom-contact-left">
-        <a class="instagram-bottom-link" href="https://www.instagram.com/frothlander/" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram account frothlander">@frothlander</a>
         <div class="contact-line">
           <a href="mailto:future@frothland.com" aria-label="Email future at frothland dot com">future@frothland.com</a>
           <span class="contact-note">(usually replies by the next day)</span>
