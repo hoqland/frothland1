@@ -900,6 +900,7 @@ Caused by: `,aa=Symbol("causeStack");function dh(r,e){let t=p.hasOwnProp(r,aa)&&
   const invited=uuid(roomId) && /^[a-z0-9_-]{4,64}$/i.test(apiKey) && !params.has('group');
   const failed=['Couldn’t join. Check your connection and ask the host if the group is open.','暂时无法加入。请检查网络，并向主持人确认小组已开放。'];
   const gone=['This group is full or has ended. Please choose another group.','小组已满或已结束，请选择其他小组。'];
+  const away=['The host is away. You can ask to join when they return.','主持人暂离，回来后可申请。'];
   const closed=['This group has ended or your request has expired.','小组已结束，或申请已过期。'];
   const busyMsg=['There are a lot of requests. Please try again in a moment.','现在申请的人较多，请稍后再试。'];
   const retry=['Connection interrupted. Checking your request again…','连接中断，正在重新查询申请状态…'];
@@ -957,6 +958,10 @@ Caused by: `,aa=Symbol("causeStack");function dh(r,e){let t=p.hasOwnProp(r,aa)&&
       const response=await fetch(api,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',
         signal:controller.signal,
         ...(data?{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)}:{})});
+      if(response.status===409&&data?.action==='apply'){
+        const detail=await response.json().catch(()=>null);
+        if(detail?.state==='away')return detail;
+      }
       if(!response.ok)throw Object.assign(new Error('Request failed'),{status:response.status});
       return await response.json();
     } finally {clearTimeout(timeout)}
@@ -996,6 +1001,12 @@ Caused by: `,aa=Symbol("causeStack");function dh(r,e){let t=p.hasOwnProp(r,aa)&&
         time.textContent=t('Started ','开始于 ')+start.toLocaleTimeString(t('en','zh-CN'),{hour:'2-digit',minute:'2-digit'});
         info.append(time);
       }
+      if(room.away){
+        const pause=document.createElement('span');
+        pause.className='byline';pause.textContent=t(...away);
+        info.append(pause);item.append(info);
+        return item;
+      }
       select.textContent=t('Choose','选择小组');
       select.setAttribute('aria-label',select.textContent+' · '+room.title);
       select.onclick=()=>choose(room);
@@ -1004,18 +1015,25 @@ Caused by: `,aa=Symbol("causeStack");function dh(r,e){let t=p.hasOwnProp(r,aa)&&
     }));
   }
   async function refresh(silent=false){
-    if(mode!=='directory')return;
+    const from=mode;
+    if(from!=='directory'&&(from!=='lobby'||selected?.legacy))return;
     const version=++revision;
     loading=true;listingIssue=null;if(!silent){rooms=[];showDirectory()}
     try {
       const result=await request();
-      if(version!==revision||mode!=='directory')return;
+      if(version!==revision||mode!==from)return;
       if(!Array.isArray(result.rooms))throw Error('Bad list');
       rooms=result.rooms.filter(item=>uuid(item?.id)&&typeof item.title==='string')
-        .map(item=>({id:item.id,title:item.title,createdAt:item.createdAt,nickname:safeText(item.nickname)}));
+        .map(item=>({id:item.id,title:item.title,createdAt:item.createdAt,nickname:safeText(item.nickname),away:item.away===true}));
       hosts=(Array.isArray(result.hosts)?result.hosts:[])
         .map(person=>({nickname:safeText(person?.nickname),bio:safeText(person?.bio)}))
         .filter(person=>person.nickname);
+      if(from==='lobby'){
+        const match=rooms.find(r=>r.id===selected.id);
+        if(match)selected=match;
+        else {clearHash();mode='directory';selected=null;$('nick').value='';error=gone}
+        return;
+      }
       if(target!==null){
         const match=rooms.find(r=>r.id===target);
         target=null;
@@ -1023,7 +1041,7 @@ Caused by: `,aa=Symbol("causeStack");function dh(r,e){let t=p.hasOwnProp(r,aa)&&
         clearHash();error=gone;
       }
     } catch(e){
-      if(version!==revision)return;
+      if(version!==revision||mode!==from||from==='lobby')return;
       rooms=[];hosts=[];
       listingIssue=e.status===429?busyMsg:['Couldn’t load prayer groups. Tap Refresh groups to try again.','暂时无法加载，请点「刷新小组」重试。'];
     } finally {
@@ -1036,6 +1054,11 @@ Caused by: `,aa=Symbol("causeStack");function dh(r,e){let t=p.hasOwnProp(r,aa)&&
     if(!room.legacy)history.replaceState(null,'',location.pathname+location.search+'#group='+room.id);
     draw();
   }
+  function waitForHost(current){
+    if(session!==current)return;
+    release(current);session=null;
+    choose({...selected,away:true});
+  }
   function draw(){
     const active=mode==='ready', busy=mode==='joining';
     card.classList.add('invited');
@@ -1047,12 +1070,14 @@ Caused by: `,aa=Symbol("causeStack");function dh(r,e){let t=p.hasOwnProp(r,aa)&&
     $('roomHost').hidden=!selected?.nickname;
     $('roomHost').textContent=selected?.nickname?t('Hosted by ','主持人 · ')+selected.nickname:'';
     $('lobby').hidden=mode!=='lobby';
+    $('join').disabled=!!selected?.away;
     $('join').textContent=selected?.legacy?t('Join prayer group','加入祷告小组'):t('Ask to join','申请加入');
     $('controls').hidden=!active&&!busy;
     $('waiting').hidden=!['applying','waiting','admitted'].includes(mode);
     $('enter').hidden=mode!=='admitted';
     $('error').textContent=error?t(...error):'';
     $('status').textContent=busy?t('Joining…','正在加入…'):
+      mode==='lobby'&&selected?.away?t(...away):
       mode==='applying'?t('Sending your request…','正在提交申请…'):
       mode==='waiting'?t('Waiting for the host to let you in. Please keep this page open.','正在等待主持人同意，请保持本页打开。'):
       mode==='admitted'?t('You’re welcome in. Tap Enter room to join muted.','主持人已同意，点击「进入房间」静音加入。'):
@@ -1098,6 +1123,7 @@ Caused by: `,aa=Symbol("causeStack");function dh(r,e){let t=p.hasOwnProp(r,aa)&&
       const result=await request({action:'poll',roomId:current.id,ticket:current.ticket});
       if(session!==current)return;
       error=null;
+      if(result.state==='away')return waitForHost(current);
       if(result.state==='denied')return leave(['The host declined your request. You can choose another group.','主持人未通过申请，你可以选择其他小组。']);
       if(result.state==='closed'||result.state==='expired')return leave(closed);
       if(result.state==='admitted'){
@@ -1147,13 +1173,15 @@ Caused by: `,aa=Symbol("causeStack");function dh(r,e){let t=p.hasOwnProp(r,aa)&&
   }
   $('lobby').onsubmit=async event=>{
     event.preventDefault();
-    if(!selected||session||mode!=='lobby')return;
+    if(!selected||selected.away||session||mode!=='lobby')return;
+    ++revision;loading=false;
     const name=$('nick').value.trim()||t('Guest','访客');
     const current=session={name,id:selected.id};
     if(selected.legacy)return enter(current);
     mode='applying';error=null;draw();
     try {
       const result=await request({action:'apply',roomId:current.id,name});
+      if(result.state==='away')return waitForHost(current);
       if(!uuid(result.ticket))throw Error('Invalid ticket');
       current.ticket=result.ticket;
       if(session!==current)return release(current);
@@ -1187,8 +1215,8 @@ Caused by: `,aa=Symbol("causeStack");function dh(r,e){let t=p.hasOwnProp(r,aa)&&
   addEventListener('pagehide',()=>{if(session)leave(null,null,true)});
   addEventListener('pageshow',e=>{if(e.persisted && !session && mode==='directory'){clearHash();void refresh()}});
   addEventListener('hashchange',()=>{if(session)leave(null,null,true);location.reload()});
-  const checkList=()=>{if(document.visibilityState==='visible'&&mode==='directory'&&!loading)void refresh(true)};
-  setInterval(checkList,15000);
+  const checkList=()=>{if(document.visibilityState==='visible'&&!loading)void refresh(true)};
+  setInterval(checkList,8000);
   document.addEventListener('visibilitychange',checkList);
   if(invited)choose({legacy:true,id:roomId});
   else {
