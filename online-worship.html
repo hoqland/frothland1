@@ -640,6 +640,7 @@ html:is([lang=fr],[lang=es],[lang=ar],[lang=ko]) .hero .title-end{display:block;
     picker.value=code;
     picker.setAttribute('aria-label',{en:'Language',zh:'语言',ja:'言語',fr:'Langue',es:'Idioma',ar:'اللغة',ko:'언어'}[code]);
     document.querySelectorAll('[data-en][data-zh][data-ja]').forEach(el=>{el.textContent=el.dataset[code]});
+    document.querySelectorAll('[data-en-alt][data-zh-alt][data-ja-alt]').forEach(el=>{el.alt=el.getAttribute('data-'+code+'-alt')});
     document.querySelectorAll('[data-en-label][data-zh-label][data-ja-label]').forEach(el=>{el.setAttribute('aria-label',el.getAttribute('data-'+code+'-label'))});
     if(persist) {
       try{localStorage.setItem(languageKey,code)}catch{}
