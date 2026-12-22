@@ -343,7 +343,7 @@ main {
 h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013em; line-height:1.13 }
 .accent { color:var(--coral); position:relative; display:inline-block; margin-top:.06em }
 .accent svg { width:97%; position:absolute; left:1%; bottom:-.24em }
-:lang(zh) h1 { font-size:clamp(1.45rem,3.95vw,2.76rem); font-weight:750; line-height:1.36; letter-spacing:.01em }
+:is(:lang(zh),:lang(ja)) h1 { font-size:clamp(1.45rem,3.95vw,2.76rem); font-weight:750; line-height:1.36; letter-spacing:.01em }
 .home-link {
   display:inline-flex;
   max-width:100%;
@@ -398,7 +398,7 @@ h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013
   #confettiCanvasFrothland { display:none }
 }
 .section-title { color:#215e55; margin:0 auto .32em; font:535 clamp(1.15rem,2.2vw,1.63rem)/1.25 var(--display); text-wrap:balance; max-width:95% }
-:lang(zh) .section-title { font-weight:650; line-height:1.5 }
+:is(:lang(zh),:lang(ja)) .section-title { font-weight:650; line-height:1.5 }
 .home-link { min-height:46px; font-size:clamp(1.09rem,2.15vw,1.45rem); padding-inline:1.24em }
 h1 { font-size:clamp(1.68rem, min(7.5vw, 6vh), 3.45rem) }
 @media (prefers-reduced-motion:no-preference) {
@@ -407,6 +407,10 @@ h1 { font-size:clamp(1.68rem, min(7.5vw, 6vh), 3.45rem) }
   .dot:nth-child(3) { animation-delay:.32s }
 }
 @keyframes bob { 0%,44%,100% { transform:translateY(0) } 22% { transform:translateY(-7px) } }
+/* A native language menu keeps the choices compact on mobile. */
+select.language{display:inline-block;flex:none;max-width:8rem;cursor:pointer;padding-inline:12px;color:inherit}
+html:lang(ja) body{font-family:'Fredoka','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,system-ui,sans-serif}
+html:lang(ja) .scripture-wall span{word-break:keep-all;overflow-wrap:anywhere}
 </style>
 
 <style>
@@ -419,41 +423,41 @@ h1 { font-size:clamp(1.68rem, min(7.5vw, 6vh), 3.45rem) }
 <body>
 <canvas id="confettiCanvasFrothland" aria-hidden="true"></canvas>
 <div class="scripture-wall" aria-hidden="true">
-    <span class="big clear" style="--x:2%;--y:5%;--w:420px;--s:46px;--r:-8deg;--o:.15;--c:#285b38;">The LORD is my shepherd — Psalm 23:1</span>
-    <span style="--x:54%;--y:4%;--w:520px;--s:28px;--r:5deg;--o:.17;--c:#9a6b24;">Let not your heart be troubled — John 14:1</span>
-    <span class="soft" style="--x:23%;--y:12%;--w:370px;--s:22px;--r:-2deg;--o:.13;--c:#6b7654;">I am the way, the truth, and the life — John 14:6</span>
-    <span class="big" style="--x:72%;--y:13%;--w:420px;--s:40px;--r:-10deg;--o:.13;--c:#315f42;">God is love — 1 John 4:8</span>
-    <span style="--x:6%;--y:22%;--w:390px;--s:24px;--r:7deg;--o:.16;--c:#a16f25;">The light shineth in darkness — John 1:5</span>
-    <span class="soft" style="--x:41%;--y:20%;--w:460px;--s:21px;--r:-6deg;--o:.12;--c:#345c3b;">Come unto me, all ye that labour — Matthew 11:28</span>
-    <span style="--x:78%;--y:25%;--w:360px;--s:20px;--r:4deg;--o:.18;--c:#7d6234;">Be still, and know that I am God — Psalm 46:10</span>
-    <span class="big clear" style="--x:12%;--y:34%;--w:520px;--s:36px;--r:-4deg;--o:.13;--c:#245334;">The truth shall make you free — John 8:32</span>
-    <span style="--x:58%;--y:35%;--w:460px;--s:24px;--r:8deg;--o:.15;--c:#a17228;">The joy of the LORD is your strength — Nehemiah 8:10</span>
-    <span class="soft" style="--x:1%;--y:45%;--w:360px;--s:19px;--r:11deg;--o:.14;--c:#4e6b45;">I will never leave thee, nor forsake thee — Hebrews 13:5</span>
-    <span class="big" style="--x:66%;--y:47%;--w:520px;--s:42px;--r:-7deg;--o:.11;--c:#315f42;">Walk by faith — 2 Corinthians 5:7</span>
-    <span style="--x:33%;--y:50%;--w:400px;--s:22px;--r:2deg;--o:.15;--c:#8a662f;">Cast all your care upon him — 1 Peter 5:7</span>
-    <span style="--x:7%;--y:58%;--w:440px;--s:26px;--r:-9deg;--o:.15;--c:#946726;">Blessed are the peacemakers — Matthew 5:9</span>
-    <span class="soft" style="--x:49%;--y:61%;--w:420px;--s:21px;--r:6deg;--o:.13;--c:#3f6742;">My grace is sufficient for thee — 2 Corinthians 12:9</span>
-    <span style="--x:76%;--y:63%;--w:360px;--s:22px;--r:-3deg;--o:.16;--c:#7c5b2d;">Pray without ceasing — 1 Thessalonians 5:17</span>
-    <span class="big clear" style="--x:18%;--y:72%;--w:590px;--s:38px;--r:4deg;--o:.12;--c:#254f33;">Love one another — John 13:34</span>
-    <span style="--x:56%;--y:75%;--w:470px;--s:23px;--r:-8deg;--o:.16;--c:#a56f24;">The peace of God shall keep your hearts — Philippians 4:7</span>
-    <span class="soft" style="--x:5%;--y:83%;--w:410px;--s:20px;--r:7deg;--o:.13;--c:#566d44;">Thy word is a lamp unto my feet — Psalm 119:105</span>
-    <span class="big" style="--x:70%;--y:85%;--w:430px;--s:34px;--r:3deg;--o:.12;--c:#2f6540;">Rejoice evermore — 1 Thessalonians 5:16</span>
+    <span class="big clear" style="--x:2%;--y:5%;--w:420px;--s:46px;--r:-8deg;--o:.15;--c:#285b38;" data-en="The LORD is my shepherd — Psalm 23:1" data-zh="耶和华是我的牧者 — 诗篇 23:1" data-ja="主は私の羊飼い — 詩篇 23:1">The LORD is my shepherd — Psalm 23:1</span>
+    <span style="--x:54%;--y:4%;--w:520px;--s:28px;--r:5deg;--o:.17;--c:#9a6b24;" data-en="Let not your heart be troubled — John 14:1" data-zh="你们心里不要忧愁 — 约翰福音 14:1" data-ja="心を騒がせてはならない — ヨハネ 14:1">Let not your heart be troubled — John 14:1</span>
+    <span class="soft" style="--x:23%;--y:12%;--w:370px;--s:22px;--r:-2deg;--o:.13;--c:#6b7654;" data-en="I am the way, the truth, and the life — John 14:6" data-zh="我就是道路、真理、生命 — 约翰福音 14:6" data-ja="私は道であり、真理であり、命である — ヨハネ 14:6">I am the way, the truth, and the life — John 14:6</span>
+    <span class="big" style="--x:72%;--y:13%;--w:420px;--s:40px;--r:-10deg;--o:.13;--c:#315f42;" data-en="God is love — 1 John 4:8" data-zh="神就是爱 — 约翰一书 4:8" data-ja="神は愛である — ヨハネの手紙一 4:8">God is love — 1 John 4:8</span>
+    <span style="--x:6%;--y:22%;--w:390px;--s:24px;--r:7deg;--o:.16;--c:#a16f25;" data-en="The light shineth in darkness — John 1:5" data-zh="光照在黑暗里 — 约翰福音 1:5" data-ja="光は闇の中で輝いている — ヨハネ 1:5">The light shineth in darkness — John 1:5</span>
+    <span class="soft" style="--x:41%;--y:20%;--w:460px;--s:21px;--r:-6deg;--o:.12;--c:#345c3b;" data-en="Come unto me, all ye that labour — Matthew 11:28" data-zh="凡劳苦的人可以到我这里来 — 马太福音 11:28" data-ja="疲れた者は皆、私のもとに来なさい — マタイ 11:28">Come unto me, all ye that labour — Matthew 11:28</span>
+    <span style="--x:78%;--y:25%;--w:360px;--s:20px;--r:4deg;--o:.18;--c:#7d6234;" data-en="Be still, and know that I am God — Psalm 46:10" data-zh="你们要休息，要知道我是神 — 诗篇 46:10" data-ja="静まり、私が神であることを知りなさい — 詩篇 46:10">Be still, and know that I am God — Psalm 46:10</span>
+    <span class="big clear" style="--x:12%;--y:34%;--w:520px;--s:36px;--r:-4deg;--o:.13;--c:#245334;" data-en="The truth shall make you free — John 8:32" data-zh="真理必叫你们得以自由 — 约翰福音 8:32" data-ja="真理はあなたがたを自由にする — ヨハネ 8:32">The truth shall make you free — John 8:32</span>
+    <span style="--x:58%;--y:35%;--w:460px;--s:24px;--r:8deg;--o:.15;--c:#a17228;" data-en="The joy of the LORD is your strength — Nehemiah 8:10" data-zh="靠耶和华而得的喜乐是你们的力量 — 尼希米记 8:10" data-ja="主を喜ぶことはあなたがたの力である — ネヘミヤ 8:10">The joy of the LORD is your strength — Nehemiah 8:10</span>
+    <span class="soft" style="--x:1%;--y:45%;--w:360px;--s:19px;--r:11deg;--o:.14;--c:#4e6b45;" data-en="I will never leave thee, nor forsake thee — Hebrews 13:5" data-zh="我总不撇下你，也不丢弃你 — 希伯来书 13:5" data-ja="私は決してあなたを見捨てない — ヘブライ 13:5">I will never leave thee, nor forsake thee — Hebrews 13:5</span>
+    <span class="big" style="--x:66%;--y:47%;--w:520px;--s:42px;--r:-7deg;--o:.11;--c:#315f42;" data-en="Walk by faith — 2 Corinthians 5:7" data-zh="凭着信心行事 — 哥林多后书 5:7" data-ja="信仰によって歩む — コリントの信徒への手紙二 5:7">Walk by faith — 2 Corinthians 5:7</span>
+    <span style="--x:33%;--y:50%;--w:400px;--s:22px;--r:2deg;--o:.15;--c:#8a662f;" data-en="Cast all your care upon him — 1 Peter 5:7" data-zh="将一切忧虑卸给神 — 彼得前书 5:7" data-ja="思い煩いをすべて神に委ねなさい — ペトロの手紙一 5:7">Cast all your care upon him — 1 Peter 5:7</span>
+    <span style="--x:7%;--y:58%;--w:440px;--s:26px;--r:-9deg;--o:.15;--c:#946726;" data-en="Blessed are the peacemakers — Matthew 5:9" data-zh="使人和睦的人有福了 — 马太福音 5:9" data-ja="平和をつくる人々は幸いである — マタイ 5:9">Blessed are the peacemakers — Matthew 5:9</span>
+    <span class="soft" style="--x:49%;--y:61%;--w:420px;--s:21px;--r:6deg;--o:.13;--c:#3f6742;" data-en="My grace is sufficient for thee — 2 Corinthians 12:9" data-zh="我的恩典够你用的 — 哥林多后书 12:9" data-ja="私の恵みはあなたに十分である — コリントの信徒への手紙二 12:9">My grace is sufficient for thee — 2 Corinthians 12:9</span>
+    <span style="--x:76%;--y:63%;--w:360px;--s:22px;--r:-3deg;--o:.16;--c:#7c5b2d;" data-en="Pray without ceasing — 1 Thessalonians 5:17" data-zh="不住地祷告 — 帖撒罗尼迦前书 5:17" data-ja="絶えず祈りなさい — テサロニケの信徒への手紙一 5:17">Pray without ceasing — 1 Thessalonians 5:17</span>
+    <span class="big clear" style="--x:18%;--y:72%;--w:590px;--s:38px;--r:4deg;--o:.12;--c:#254f33;" data-en="Love one another — John 13:34" data-zh="彼此相爱 — 约翰福音 13:34" data-ja="互いに愛し合いなさい — ヨハネ 13:34">Love one another — John 13:34</span>
+    <span style="--x:56%;--y:75%;--w:470px;--s:23px;--r:-8deg;--o:.16;--c:#a56f24;" data-en="The peace of God shall keep your hearts — Philippians 4:7" data-zh="神的平安必保守你们的心 — 腓立比书 4:7" data-ja="神の平安があなたがたの心を守る — フィリピ 4:7">The peace of God shall keep your hearts — Philippians 4:7</span>
+    <span class="soft" style="--x:5%;--y:83%;--w:410px;--s:20px;--r:7deg;--o:.13;--c:#566d44;" data-en="Thy word is a lamp unto my feet — Psalm 119:105" data-zh="你的话是我脚前的灯 — 诗篇 119:105" data-ja="あなたの言葉は私の足元を照らす灯火 — 詩篇 119:105">Thy word is a lamp unto my feet — Psalm 119:105</span>
+    <span class="big" style="--x:70%;--y:85%;--w:430px;--s:34px;--r:3deg;--o:.12;--c:#2f6540;" data-en="Rejoice evermore — 1 Thessalonians 5:16" data-zh="要常常喜乐 — 帖撒罗尼迦前书 5:16" data-ja="いつも喜びなさい — テサロニケの信徒への手紙一 5:16">Rejoice evermore — 1 Thessalonians 5:16</span>
 
-    <span style="--x:31%;--y:2%;--w:340px;--s:18px;--r:12deg;--o:.12;--c:#7f6b3e;">The LORD is good — Nahum 1:7</span>
-    <span style="--x:86%;--y:6%;--w:300px;--s:17px;--r:-14deg;--o:.13;--c:#466b40;">Fear not: for I am with thee — Isaiah 41:10</span>
-    <span class="soft" style="--x:15%;--y:17%;--w:310px;--s:17px;--r:14deg;--o:.11;--c:#946c2d;">Seek ye first the kingdom of God — Matthew 6:33</span>
-    <span style="--x:63%;--y:18%;--w:310px;--s:18px;--r:-12deg;--o:.13;--c:#4d7448;">The LORD shall fight for you — Exodus 14:14</span>
-    <span class="big soft" style="--x:-2%;--y:30%;--w:360px;--s:31px;--r:-18deg;--o:.10;--c:#315f42;">Peace be unto you — John 20:19</span>
-    <span style="--x:29%;--y:30%;--w:350px;--s:18px;--r:9deg;--o:.13;--c:#8d6128;">Let all things be done with charity — 1 Corinthians 16:14</span>
-    <span style="--x:86%;--y:38%;--w:340px;--s:19px;--r:16deg;--o:.14;--c:#3f6340;">The Lord is my helper — Hebrews 13:6</span>
-    <span class="soft" style="--x:17%;--y:48%;--w:330px;--s:17px;--r:-15deg;--o:.12;--c:#98712f;">A new heart also will I give you — Ezekiel 36:26</span>
-    <span style="--x:46%;--y:43%;--w:330px;--s:18px;--r:13deg;--o:.13;--c:#557345;">The Lord bless thee, and keep thee — Numbers 6:24</span>
-    <span class="big soft" style="--x:2%;--y:68%;--w:360px;--s:30px;--r:13deg;--o:.10;--c:#a17228;">He restoreth my soul — Psalm 23:3</span>
-    <span style="--x:38%;--y:68%;--w:310px;--s:18px;--r:-12deg;--o:.13;--c:#335c39;">Let your light so shine — Matthew 5:16</span>
-    <span style="--x:82%;--y:72%;--w:300px;--s:18px;--r:10deg;--o:.15;--c:#8d642b;">Ask, and it shall be given you — Matthew 7:7</span>
-    <span class="soft" style="--x:27%;--y:88%;--w:360px;--s:18px;--r:-9deg;--o:.12;--c:#4c6d43;">Mercy and truth are met together — Psalm 85:10</span>
-    <span style="--x:51%;--y:91%;--w:340px;--s:17px;--r:7deg;--o:.13;--c:#9a702e;">The LORD is nigh unto all them — Psalm 145:18</span>
-    <span class="big soft" style="--x:83%;--y:92%;--w:370px;--s:30px;--r:-11deg;--o:.10;--c:#2d5b3b;">Hope thou in God — Psalm 42:11</span>
+    <span style="--x:31%;--y:2%;--w:340px;--s:18px;--r:12deg;--o:.12;--c:#7f6b3e;" data-en="The LORD is good — Nahum 1:7" data-zh="耶和华本为善 — 那鸿书 1:7" data-ja="主はいつくしみ深い — ナホム 1:7">The LORD is good — Nahum 1:7</span>
+    <span style="--x:86%;--y:6%;--w:300px;--s:17px;--r:-14deg;--o:.13;--c:#466b40;" data-en="Fear not: for I am with thee — Isaiah 41:10" data-zh="不要害怕，因为我与你同在 — 以赛亚书 41:10" data-ja="恐れるな。私はあなたと共にいる — イザヤ 41:10">Fear not: for I am with thee — Isaiah 41:10</span>
+    <span class="soft" style="--x:15%;--y:17%;--w:310px;--s:17px;--r:14deg;--o:.11;--c:#946c2d;" data-en="Seek ye first the kingdom of God — Matthew 6:33" data-zh="你们要先求神的国 — 马太福音 6:33" data-ja="まず神の国を求めなさい — マタイ 6:33">Seek ye first the kingdom of God — Matthew 6:33</span>
+    <span style="--x:63%;--y:18%;--w:310px;--s:18px;--r:-12deg;--o:.13;--c:#4d7448;" data-en="The LORD shall fight for you — Exodus 14:14" data-zh="耶和华必为你们争战 — 出埃及记 14:14" data-ja="主があなたがたのために戦われる — 出エジプト 14:14">The LORD shall fight for you — Exodus 14:14</span>
+    <span class="big soft" style="--x:-2%;--y:30%;--w:360px;--s:31px;--r:-18deg;--o:.10;--c:#315f42;" data-en="Peace be unto you — John 20:19" data-zh="愿你们平安 — 约翰福音 20:19" data-ja="あなたがたに平安があるように — ヨハネ 20:19">Peace be unto you — John 20:19</span>
+    <span style="--x:29%;--y:30%;--w:350px;--s:18px;--r:9deg;--o:.13;--c:#8d6128;" data-en="Let all things be done with charity — 1 Corinthians 16:14" data-zh="凡你们所做的都要凭爱心而做 — 哥林多前书 16:14" data-ja="すべてのことを愛をもって行いなさい — コリントの信徒への手紙一 16:14">Let all things be done with charity — 1 Corinthians 16:14</span>
+    <span style="--x:86%;--y:38%;--w:340px;--s:19px;--r:16deg;--o:.14;--c:#3f6340;" data-en="The Lord is my helper — Hebrews 13:6" data-zh="主是帮助我的 — 希伯来书 13:6" data-ja="主は私の助け手である — ヘブライ 13:6">The Lord is my helper — Hebrews 13:6</span>
+    <span class="soft" style="--x:17%;--y:48%;--w:330px;--s:17px;--r:-15deg;--o:.12;--c:#98712f;" data-en="A new heart also will I give you — Ezekiel 36:26" data-zh="我也要赐给你们一颗新心 — 以西结书 36:26" data-ja="私はあなたがたに新しい心を与える — エゼキエル 36:26">A new heart also will I give you — Ezekiel 36:26</span>
+    <span style="--x:46%;--y:43%;--w:330px;--s:18px;--r:13deg;--o:.13;--c:#557345;" data-en="The Lord bless thee, and keep thee — Numbers 6:24" data-zh="愿耶和华赐福给你，保护你 — 民数记 6:24" data-ja="主があなたを祝福し、守ってくださるように — 民数記 6:24">The Lord bless thee, and keep thee — Numbers 6:24</span>
+    <span class="big soft" style="--x:2%;--y:68%;--w:360px;--s:30px;--r:13deg;--o:.10;--c:#a17228;" data-en="He restoreth my soul — Psalm 23:3" data-zh="他使我的灵魂苏醒 — 诗篇 23:3" data-ja="主は私の魂を回復してくださる — 詩篇 23:3">He restoreth my soul — Psalm 23:3</span>
+    <span style="--x:38%;--y:68%;--w:310px;--s:18px;--r:-12deg;--o:.13;--c:#335c39;" data-en="Let your light so shine — Matthew 5:16" data-zh="你们的光也当这样照在人前 — 马太福音 5:16" data-ja="あなたがたの光を輝かせなさい — マタイ 5:16">Let your light so shine — Matthew 5:16</span>
+    <span style="--x:82%;--y:72%;--w:300px;--s:18px;--r:10deg;--o:.15;--c:#8d642b;" data-en="Ask, and it shall be given you — Matthew 7:7" data-zh="你们祈求，就给你们 — 马太福音 7:7" data-ja="求めなさい。そうすれば与えられる — マタイ 7:7">Ask, and it shall be given you — Matthew 7:7</span>
+    <span class="soft" style="--x:27%;--y:88%;--w:360px;--s:18px;--r:-9deg;--o:.12;--c:#4c6d43;" data-en="Mercy and truth are met together — Psalm 85:10" data-zh="慈爱和诚实彼此相遇 — 诗篇 85:10" data-ja="慈しみと真実が出会う — 詩篇 85:10">Mercy and truth are met together — Psalm 85:10</span>
+    <span style="--x:51%;--y:91%;--w:340px;--s:17px;--r:7deg;--o:.13;--c:#9a702e;" data-en="The LORD is nigh unto all them — Psalm 145:18" data-zh="耶和华靠近一切求告他的人 — 诗篇 145:18" data-ja="主は呼び求めるすべての人の近くにおられる — 詩篇 145:18">The LORD is nigh unto all them — Psalm 145:18</span>
+    <span class="big soft" style="--x:83%;--y:92%;--w:370px;--s:30px;--r:-11deg;--o:.10;--c:#2d5b3b;" data-en="Hope thou in God — Psalm 42:11" data-zh="应当仰望神 — 诗篇 42:11" data-ja="神に望みを置きなさい — 詩篇 42:11">Hope thou in God — Psalm 42:11</span>
   </div>
 
   <div class="aura one"></div>
@@ -473,10 +477,11 @@ h1 { font-size:clamp(1.68rem, min(7.5vw, 6vh), 3.45rem) }
       </svg>
       Frothland
     </a>
-    <button type="button" class="language" id="langBtn">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c5 5 5 14 0 19-5-5-5-14 0-19Z"/></svg>
-      <span data-en="中文 / English" data-zh="English / 中文">中文 / English</span>
-    </button>
+    <select class="language" id="langBtn" aria-label="Language / 语言 / 言語">
+      <option value="en" lang="en">English</option>
+      <option value="zh" lang="zh-CN">中文</option>
+      <option value="ja" lang="ja">日本語</option>
+    </select>
   </header>
   <main>
     <div class="letter">
@@ -586,24 +591,53 @@ h1 { font-size:clamp(1.68rem, min(7.5vw, 6vh), 3.45rem) }
 </g>
 
       </svg>
-      <p class="section-title" data-en="Encouragement from afar" data-zh="远方的鼓励和陪伴">Encouragement from afar</p>
-<h1><span class="accent"><span data-en="In development" data-zh="正在开发制作">In development</span><svg viewBox="0 0 320 19" aria-hidden="true"><path d="M6 13Q149 -3 314 10" fill="none" stroke="#ffba2e" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
+      <p class="section-title" data-en="Encouragement from afar" data-zh="远方的鼓励和陪伴" data-ja="遠くから届く励まし">Encouragement from afar</p>
+<h1><span class="accent"><span data-en="In development" data-zh="正在开发制作" data-ja="準備中">In development</span><svg viewBox="0 0 320 19" aria-hidden="true"><path d="M6 13Q149 -3 314 10" fill="none" stroke="#ffba2e" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
 <a href="/" class="home-link">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M4 12h17"/></svg>
-  <span data-en="Back to home" data-zh="返回首页">Back to home</span>
+  <span data-en="Back to home" data-zh="返回首页" data-ja="ホームへ戻る">Back to home</span>
 </a>
 </div>
   </main>
 </div>
 <script>
-  const root=document.documentElement;
-  document.getElementById('langBtn').addEventListener('click', () => {
-    const next=root.lang==='en'?'zh':'en';
-    root.lang=next==='zh'?'zh-CN':'en';
-    document.querySelectorAll('[data-en][data-zh]').forEach(el=>{el.textContent=el.dataset[next]});
-    document.title=(next==='zh'?'远方的鼓励和陪伴 · 正在开发制作':'Encouragement from afar · In development')+' | Frothland';
-    document.querySelector('.wordmark').setAttribute('aria-label',next==='zh'?'返回首页':'Frothland home');
-  });
+  const languageKey='frothland.language';
+  const supported=code=>['en','zh','ja'].includes(code);
+  function initialLanguage(){
+    const explicit=new URLSearchParams(location.search).get('lang');
+    if(supported(explicit))return explicit;
+    try{const remembered=localStorage.getItem(languageKey)||localStorage.getItem('frothland.prayer.language');if(supported(remembered))return remembered}catch{}
+    return /^ja(?:-|$)/i.test(navigator.language||'')?'ja':'en';
+  }
+  function applyLanguage(code,persist=false){
+    if(!supported(code))code='en';
+    document.documentElement.lang=code==='zh'?'zh-CN':code;
+    const picker=document.getElementById('langBtn');
+    picker.value=code;
+    picker.setAttribute('aria-label',{en:'Language',zh:'语言',ja:'言語'}[code]);
+    document.querySelectorAll('[data-en][data-zh][data-ja]').forEach(el=>{el.textContent=el.dataset[code]});
+    document.querySelectorAll('[data-en-label][data-zh-label][data-ja-label]').forEach(el=>{el.setAttribute('aria-label',el.getAttribute('data-'+code+'-label'))});
+    if(persist) {
+      try{localStorage.setItem(languageKey,code)}catch{}
+    }
+    if(persist||new URLSearchParams(location.search).has('lang')){
+      const url=new URL(location.href);
+      url.searchParams.set('lang',code);
+      history.replaceState(null,'',url.pathname+url.search+url.hash);
+    }
+    const hostLink=document.getElementById('hostLogin');
+    if(hostLink){const url=new URL(hostLink.href);url.searchParams.set('lang',code==='zh'?'zh':'en');hostLink.href=url.href;}
+    document.querySelectorAll('a[href^="/"], a[href$=".html"]').forEach(a=>{
+      const url=new URL(a.getAttribute('href'),location.href);
+      if(url.origin===location.origin&&(/\.html$|\/$/.test(url.pathname))){
+        url.searchParams.set('lang',code);
+        a.href=url.pathname+url.search+url.hash;
+      }
+    });
+  }
+  function language(code,persist){applyLanguage(code,persist);document.title=["Encouragement from afar · In development | Frothland","远方的鼓励和陪伴 · 正在开发制作 | Frothland","遠くから届く励まし · 準備中 | Frothland"][['en','zh','ja'].indexOf(code)];document.querySelector('.wordmark').setAttribute('aria-label',{en:'Frothland home',zh:'返回首页',ja:'ホームへ戻る'}[code]);}
+  language(initialLanguage(),true);
+  document.getElementById('langBtn').addEventListener('change',e=>language(e.target.value,true));
   (function () {
     const canvas = document.getElementById('confettiCanvasFrothland');
     if (!canvas) return;
