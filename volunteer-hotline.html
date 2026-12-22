@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>24-Hour Volunteer Hotline by Email | Frothland</title>
-<meta name="description" content="Email Frothland anytime for prayer or a listening ear. This mailbox is for non-urgent messages." />
+<title>24-Hour Volunteer Hotline | Frothland</title>
+<meta name="description" content="Reach a Frothland volunteer for prayer or a listening ear. Call online via Zpiek or email us anytime for non-urgent support." />
 <link rel="canonical" href="https://frothland.com/volunteer-hotline.html" />
 <link rel="icon" href="/favicon.ico" type="image/x-icon" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <meta property="og:site_name" content="Frothland" />
-<meta property="og:title" content="24-Hour Volunteer Hotline by Email | Frothland" />
-<meta property="og:description" content="Email Frothland anytime for prayer or a listening ear. This mailbox is for non-urgent messages." />
+<meta property="og:title" content="24-Hour Volunteer Hotline | Frothland" />
+<meta property="og:description" content="Reach a Frothland volunteer for prayer or a listening ear. Call online via Zpiek or email us anytime for non-urgent support." />
 <meta property="og:url" content="https://frothland.com/volunteer-hotline.html" />
 <meta property="og:type" content="website" />
 <style>
@@ -350,33 +350,52 @@ h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013
 .accent { color:var(--coral); position:relative; display:inline-block; margin-top:.06em }
 .accent svg { width:97%; position:absolute; left:1%; bottom:-.24em }
 :lang(zh) h1 { font-size:clamp(1.45rem,3.95vw,2.76rem); font-weight:750; line-height:1.36; letter-spacing:.01em }
-.email {
-  display:inline-flex;
-  max-width:100%;
+.contact-options {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
   justify-content:center;
-  align-items:center;
-  gap:.45em;
-  border-radius:50px;
-  margin-top:clamp(34px,5vh,56px);
-  padding:.58em 1.05em .63em;
-  background:#ffdf89;
-  box-shadow:0 4px 0 #edb64a;
-  font:550 clamp(1.22rem,3.2vw,1.98rem)/1.25 var(--display);
-  text-decoration:none;
-  transition:transform .2s ease,background .2s ease;
+  gap:17px;
+  margin:clamp(33px,5.2vh,50px) auto 0;
 }
-.email svg { width:1em; flex:none }
-.email span { overflow-wrap:anywhere }
-.email:is(:hover,:focus-visible) { background:#ffcf60; transform:translateY(-3px) }
-.email:active { transform:translateY(2px) }
+.contact-options a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:54px;
+  max-width:100%;
+  gap:.48em;
+  padding:.6em 1em;
+  border-radius:999px;
+  font:550 clamp(1.13rem,2.4vw,1.53rem)/1.28 var(--display);
+  text-decoration:none;
+  transition:transform .2s ease,background-color .2s ease;
+}
+.contact-options svg { width:1.05em; flex:none }
+.contact-options span { overflow-wrap:anywhere }
+.voice { background:#ffda74; box-shadow:0 4px 0 #e8a42f; color:#1b3352 }
+.voice:lang(zh) { font-weight:700 }
+.email { background:#e3f6ee; color:#175a4d; box-shadow:0 4px 0 #99ceba }
+.voice:is(:hover,:focus-visible) { background:#ffca55 }
+.email:is(:hover,:focus-visible) { background:#cef0e4 }
+.contact-options a:is(:hover,:focus-visible) { transform:translateY(-2px) }
+.contact-options a:active { transform:translateY(2px) }
+.availability { margin:24px auto 0; color:#45576b; font:500 1rem/1.45 var(--reading); text-wrap:balance }
+@media (max-width: 680px) {
+  .contact-options { flex-direction:column; width:min(100%,325px); gap:14px }
+  .contact-options a { min-height:49px; font-size:clamp(1.05rem,5.1vw,1.25rem); padding:.55em .75em }
+  .availability { font-size:.94rem; margin-top:21px }
+  .messenger { width:clamp(112px,21svh,180px) }
+  main { padding:22px 0 35px }
+  .letter { padding-block:clamp(18px,3svh,30px) 25px }
+}
+@media(max-height:540px) { .contact-options { margin-top:22px } }
 @media (max-width: 640px) {
   .masthead .wordmark { min-height: 44px; }
-  .letter .email { min-height: 44px; }
   .wordmark { font-size:clamp(1.18rem,5.7vw,1.65rem); gap:5px }
   .language { font-size:.93rem; padding-inline:12px; gap:5px }
   .letter { padding-inline:12px }
   h1 { font-size:clamp(1.68rem,7vw,2.36rem) }
-  .email { font-size:clamp(1.15rem,5.45vw,1.6rem); padding-inline:.85em }
 }
 @media(max-width:460px) {
   .language svg { display:none }
@@ -389,7 +408,6 @@ h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013
   .letter { padding-block:16px 24px }
   .messenger { width:98px; margin-bottom:6px }
   h1 { font-size:1.6rem }
-  .email { font-size:1.15rem; margin-top:22px }
 }
 @media(prefers-reduced-motion:no-preference) {
   #l0eyes { transform-origin:0px -3px; animation:blink 4.8s infinite }
@@ -406,7 +424,6 @@ h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013
 </style>
 <style>
 @media (max-width:360px) {
-  .email { font-size:1.08rem; padding-inline:.65em }
   .language { padding-inline:7px }
 }
 </style>
@@ -577,12 +594,23 @@ h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013
         </g>
       </svg>
       <h1><span data-en="For prayer or a listening ear," data-zh="想找人聊聊或一起祷告，">For prayer or a listening ear,</span><br>
-        <span class="accent"><span data-en="email us anytime." data-zh="随时给我们写信。">email us anytime.</span><svg viewBox="0 0 320 19" aria-hidden="true"><path d="M6 13Q149 -3 314 10" fill="none" stroke="#ffba2e" stroke-width="8" stroke-linecap="round"/></svg></span>
+        <span class="accent"><span data-en="call or write to us." data-zh="可以打给我们或写信。">call or write to us.</span><svg viewBox="0 0 320 19" aria-hidden="true"><path d="M6 13Q149 -3 314 10" fill="none" stroke="#ffba2e" stroke-width="8" stroke-linecap="round"/></svg></span>
       </h1>
+<div class="contact-options">
+  <a class="voice" href="https://zpiek.com/call/skeutkwk" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M5 3h3l2 5-2.3 2.2a15.7 15.7 0 0 0 6.1 6.1L16 14l5 2v3c0 1.1-.9 2-2 2A17.5 17.5 0 0 1 3 5c0-1.1.9-2 2-2Z"/>
+      <path d="M14 3a8 8 0 0 1 7 7m-7-3.4a4 4 0 0 1 3.4 3.4"/>
+    </svg>
+    <span data-en="Call via Zpiek" data-zh="在线语音通话">Call via Zpiek</span>
+  </a>
       <a href="mailto:future@frothland.com" class="email">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7L21 6"/></svg>
         <span>future@frothland.com</span>
       </a>
+</div>
+<p class="availability" data-en="If we miss your call, please email us. For emergencies, contact local emergency services." data-zh="如果电话没接通，欢迎写信给我们。遇到紧急情况，请联系当地紧急救援服务。">If we miss your call, please email us. For emergencies, contact local emergency services.</p>
+
     </div>
   </main>
 </div>
