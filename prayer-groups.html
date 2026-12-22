@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Prayer groups anytime · In development | Frothland</title>
+<title>Live prayer groups | Frothland</title>
 <meta name="robots" content="noindex,follow" />
 <link rel="canonical" href="https://frothland.com/prayer-groups.html" />
 <link rel="icon" href="/favicon.ico" type="image/x-icon" />
@@ -415,6 +415,36 @@ h1 { font-size:clamp(1.68rem, min(7.5vw, 6vh), 3.45rem) }
   .language { padding-inline:7px }
 }
 </style>
+
+<meta name="referrer" content="no-referrer">
+<style>
+[hidden]{display:none!important}
+.letter {width:min(660px,92vw)}
+#prayer {max-width:29rem;margin:1.6rem auto 0;font-size:1.05rem;text-wrap:pretty}
+#prayer p{margin:.75rem auto}
+#prayer .sub{font-size:.93rem;color:#44576a}
+#prayer a{display:inline-flex;align-items:center;min-height:44px;font-size:.96rem;color:#215e55}
+#prayer button{border:none;border-radius:100px;min-height:48px;padding:.56rem 1.3rem;font-weight:650;background:#ffdf89;box-shadow:0 3px #edb64a}
+#prayer button:not(:disabled):hover {filter:brightness(.96)}
+#prayer button:disabled{background:#e2ebe7;color:#365b54;box-shadow:0 3px #cbdcd7;cursor:wait}
+#prayer #leave{background:#fce8e4;color:#9e2c21;box-shadow:0 3px #efc6bc}
+#prayer #mic.live{background:#215e55;color:white;box-shadow:0 3px #143c35}
+#prayer .row,#members{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:1.1rem auto}
+#prayer label{font-size:.95rem;font-weight:650}
+#nick{display:block;width:min(100%,19rem);padding:.65rem .9rem;margin:.4rem auto 0;font:inherit;color:inherit;background:white;border:1.5px solid #a4bcb6;border-radius:16px;text-align:center}
+#status{font-weight:650;color:#215e55}
+#status:empty,#error:empty{display:none}
+#error{color:#9e2c21}
+#members{list-style:none;padding:0;gap:8px;max-height:27vh;overflow:auto}
+#members li{overflow-wrap:anywhere;max-width:100%;background:#e9f3ed;padding:.35em .84em;border-radius:16px;font-size:.95rem}
+#members .speaking{background:#215e55;color:white}
+.letter.invited{padding-block:24px}
+.invited .messenger{width:clamp(80px,15vh,136px);margin-bottom:8px}
+.invited .home-link{margin-top:15px;background:none;box-shadow:none;font:600 .95rem var(--reading);text-decoration:underline}
+.letter.active .messenger{width:86px}
+.letter.active h1{font-size:1.8rem}
+.home-link{margin-top:18px}
+</style>
 </head>
 <body>
 <canvas id="confettiCanvasFrothland" aria-hidden="true"></canvas>
@@ -586,8 +616,34 @@ h1 { font-size:clamp(1.68rem, min(7.5vw, 6vh), 3.45rem) }
 </g>
 
       </svg>
-      <p class="section-title" data-en="Prayer groups anytime" data-zh="随时的祷告小组">Prayer groups anytime</p>
-<h1><span class="accent"><span data-en="In development" data-zh="正在开发制作">In development</span><svg viewBox="0 0 320 19" aria-hidden="true"><path d="M6 13Q149 -3 314 10" fill="none" stroke="#ffba2e" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
+      <p class="section-title" data-en="Live prayer groups" data-zh="线上语音祷告小组">Live prayer groups</p>
+<h1><span class="accent"><span data-en="Let’s pray together" data-zh="我们一起祷告吧">Let’s pray together</span><svg viewBox="0 0 320 19" aria-hidden="true"><path d="M6 13Q149 -3 314 10" fill="none" stroke="#ffba2e" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
+
+<section id="prayer">
+  <div id="welcome">
+    <p id="intro" data-en="We’re testing live prayer groups by invitation. Ask your host for a link to join." data-zh="语音祷告小组正在邀请测试中。向主持人要一个邀请链接，就可以进来一起祷告。">We’re testing live prayer groups by invitation. Ask your host for a link to join.</p>
+    <a href="https://frothland-audio-check.mutedboat4096.chatgpt.site/host" rel="noreferrer" data-en="Host sign-in" data-zh="主持人登录">Host sign-in</a>
+  </div>
+  <form id="lobby" hidden>
+    <p data-en="You’re welcome to simply listen. Raise your hand if you’d like to pray aloud." data-zh="欢迎安静聆听。想开口祷告时，举手就好。">You’re welcome to simply listen. Raise your hand if you’d like to pray aloud.</p>
+    <label for="nick" data-en="Nickname (optional)" data-zh="昵称（选填）">Nickname (optional)</label>
+    <input id="nick" autocomplete="off" maxlength="24" dir="auto">
+    <p class="sub" data-en="You’ll join muted. Others can see your nickname and hear you only when you turn on your mic after approval. Audio is handled by Stream." data-zh="进房默认静音，组员能看到你的昵称。主持人同意后，你自己打开麦克风，大家才能听见你。语音由 Stream 提供。">You’ll join muted. Others can see your nickname and hear you only when you turn on your mic after approval. Audio is handled by Stream.</p>
+    <button id="join" type="submit" data-en="Join prayer group" data-zh="加入祷告小组">Join prayer group</button>
+  </form>
+  <p id="status" role="status"></p>
+  <p id="error" role="alert"></p>
+  <div id="controls" hidden>
+    <div class="row">
+      <button id="play" hidden data-en="Enable sound" data-zh="开启声音">Enable sound</button>
+      <button id="ask" hidden></button>
+      <button id="mic" hidden></button>
+      <button id="leave" data-en="Leave" data-zh="离开">Leave</button>
+    </div>
+    <p id="count" class="sub"></p>
+    <ul id="members"></ul>
+  </div>
+</section>
 <a href="/" class="home-link">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5l-7 7 7 7M4 12h17"/></svg>
   <span data-en="Back to home" data-zh="返回首页">Back to home</span>
@@ -601,7 +657,7 @@ h1 { font-size:clamp(1.68rem, min(7.5vw, 6vh), 3.45rem) }
     const next=root.lang==='en'?'zh':'en';
     root.lang=next==='zh'?'zh-CN':'en';
     document.querySelectorAll('[data-en][data-zh]').forEach(el=>{el.textContent=el.dataset[next]});
-    document.title=(next==='zh'?'随时的祷告小组 · 正在开发制作':'Prayer groups anytime · In development')+' | Frothland';
+    document.title=(next==='zh'?'线上语音祷告小组':'Live prayer groups')+' | Frothland';
     document.querySelector('.wordmark').setAttribute('aria-label',next==='zh'?'返回首页':'Frothland home');
   });
   (function () {
@@ -728,5 +784,115 @@ h1 { font-size:clamp(1.68rem, min(7.5vw, 6vh), 3.45rem) }
     motion.addEventListener('change', start);
   })();
 </script>
+
+<script>
+(() => {
+  const $=id=>document.getElementById(id);
+  const t=(en,zh)=>document.documentElement.lang==='en'?en:zh;
+  const params=new URLSearchParams(location.hash.slice(1));
+  const roomId=params.get('room')||'', apiKey=params.get('key')||'';
+  const invited=/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(roomId) && /^[a-z0-9_-]{4,64}$/i.test(apiKey);
+  const card=document.querySelector('.letter');
+  card.classList.toggle('invited',invited);
+  $('welcome').hidden=invited;
+  let session, loading, mode='lobby', state={}, error=null, asked=false, pending=false;
+  function draw(){
+    const active=mode==='ready', busy=mode==='joining';
+    card.classList.toggle('active',active);
+    if(!invited && location.hash) $('intro').textContent=t('This invitation looks incomplete. Please ask your host for a new link.','邀请链接不完整，请向主持人要一个新链接。');
+    $('lobby').hidden=!invited||active||busy||mode==='ended';
+    $('controls').hidden=!active&&!busy;
+    $('error').textContent=error?t(...error):'';
+    $('status').textContent=busy?t('Joining…','正在加入…'):
+      mode==='ended'?t('The group has ended. Thank you for praying with us.','本次小组已结束，谢谢你和我们一起祷告。'):
+      mode==='left'?t('You’ve left the group.','你已离开祷告小组。'):
+      !active?'':
+      state.connection && state.connection!=='joined'?t('Reconnecting…','正在重新连接…'):
+      state.mic?t('Your mic is on','你的麦克风已开启'):
+      state.canSpeak?t('You can turn on your mic when you’re ready.','主持人已同意，准备好就可以开麦。'):
+      asked?t('Your hand is raised. Waiting for the host.','已举手，等候主持人同意。'):t('Your mic is off','你的麦克风已关闭');
+    $('ask').hidden=!active||!!state.canSpeak;
+    $('ask').disabled=pending||asked;
+    $('ask').textContent=asked?t('Hand raised','已举手'):t('Raise hand','举手发言');
+    $('mic').hidden=!active||!state.canSpeak;
+    $('mic').disabled=pending;
+    $('mic').textContent=state.mic?t('Mute','关闭麦克风'):t('Turn on mic','打开麦克风');
+    $('mic').classList.toggle('live',!!state.mic);
+    $('play').hidden=!active||!state.blocked;
+    const people=active?state.people||[]:[];
+    $('count').textContent=people.length?t('In the group · ','小组成员 · ')+people.length:'';
+    $('members').replaceChildren(...people.map(person=>{
+      const item=document.createElement('li');
+      item.dir='auto';
+      item.textContent=(person.name||t('Guest','访客'))+(person.local?t(' (you)','（你）'):'')+(person.speaking?t(' · speaking',' · 正在说话'):'');
+      item.classList.toggle('speaking',!!person.speaking);
+      return item;
+    }));
+  }
+  function loadVoice(){
+    if(window.Voice) return Promise.resolve();
+    if(!loading) loading=new Promise((resolve,reject)=>{
+      const tag=document.createElement('script');
+      tag.src='/prayer-audio-v1.js';tag.integrity='sha384-PXmvWGtEIqqCXFjt/oZLg01+HGIaXto8TctdYb8t+pHGSE5YQEwj+PBon9ucJ3aF';
+      tag.onload=resolve;
+      tag.onerror=()=>{loading=null;tag.remove();reject(new Error('load'))};
+      document.head.append(tag);
+    });
+    return loading;
+  }
+  function leave(next='left',reason=null){
+    const old=session;
+    session=null;
+    clearTimeout(old?.timer);
+    mode=next;state={};error=reason;asked=false;pending=false;draw();
+    old?.room?.leave().catch(()=>{});
+  }
+  const failed=['Couldn’t join. Check your connection and ask the host if the group is open.','暂时无法加入。请检查网络，并向主持人确认小组已开放。'];
+  $('lobby').onsubmit=async event=>{
+    event.preventDefault();
+    if(!invited||session||mode==='ended')return;
+    const current=session={};
+    mode='joining';error=null;draw();
+    current.timer=setTimeout(()=>{if(session===current)leave('lobby',failed)},45000);
+    try {
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(apiKey));
+      if (Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('')!=='44e4ac68ac3efdead59c1f944814607e9c3fd1537bc17aaccb5fdfc22ef2fe0c')throw new Error('Unknown invitation');
+      await loadVoice();
+      if(session!==current)return;
+      current.room=window.Voice.createRoom(fields=>{
+        if(session!==current)return;
+        if(fields.phase==='ended')return leave('ended');
+        if(fields.connection==='left'||fields.connection==='reconnecting-failed')return leave('lobby',failed);
+        if(fields.canSpeak)asked=false;
+        Object.assign(state,fields);
+        draw();
+      });
+      const name=$('nick').value.trim()||t('Guest','访客');
+      await current.room.enter({apiKey,roomId,id:crypto.randomUUID(),name,host:false});
+      if(session===current){clearTimeout(current.timer);mode='ready';draw()}
+    }catch{if(session===current)leave('lobby',failed)}
+  };
+  async function action(fn,problem){
+    const current=session;
+    if(!current||mode!=='ready'||pending)return;
+    pending=true;error=null;draw();
+    try{await fn(current.room)}
+    catch{if(session===current)error=problem}
+    finally{if(session===current){pending=false;draw()}}
+  }
+  $('ask').onclick=()=>action(async room=>{
+    await room.ask();
+    if(room===session?.room && !state.canSpeak)asked=true;
+  },['Couldn’t raise your hand. Try again.','没能举手，请重试。']);
+  $('mic').onclick=()=>action(room=>room.mic(!state.mic),['Check your microphone and browser permissions, then try again.','请检查麦克风和浏览器权限后重试。']);
+  $('play').onclick=()=>action(room=>room.play(),['Tap again to enable sound.','请再点一次开启声音。']);
+  $('leave').onclick=()=>leave();
+  $('langBtn').addEventListener('click',draw);
+  addEventListener('pagehide',()=>{if(session)leave()});
+  addEventListener('hashchange',()=>{if(session)leave(); location.reload()});
+  draw();
+})();
+</script>
 </body>
 </html>
+
