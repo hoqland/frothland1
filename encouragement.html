@@ -343,7 +343,7 @@ main {
 .messenger { width:clamp(142px,26vh,218px); max-width:60%; margin:0 auto clamp(11px,2.4vh,24px) }
 h1 { font-size:clamp(1.9rem,4.2vw,3.3rem); font-weight:560; letter-spacing:-.013em; line-height:1.13 }
 .accent { color:var(--coral); position:relative; display:inline-block; margin-top:.06em }
-.accent svg { width:97%; position:absolute; left:1%; bottom:-.24em }
+.accent svg { width:97%; height:.34em; position:absolute; left:1%; bottom:-.28em }
 :is(:lang(zh),:lang(ja)) h1 { font-size:clamp(1.45rem,3.95vw,2.76rem); font-weight:750; line-height:1.36; letter-spacing:.01em }
 .home-link {
   display:inline-flex;
@@ -413,7 +413,7 @@ select.language{display:inline-block;flex:none;max-width:8rem;cursor:pointer;pad
 html:lang(ja) body{font-family:'Fredoka','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,system-ui,sans-serif}
 html:lang(ja) .scripture-wall span{word-break:keep-all;overflow-wrap:anywhere}
 .letter .messenger {width:clamp(92px,14vh,135px)}
-.letter .care-body{margin:20px auto 0;max-width:590px;font-size:clamp(1rem,1.85vw,1.15rem);line-height:1.65}
+.letter .care-body{padding-top:12px;margin:20px auto 0;max-width:590px;font-size:clamp(1rem,1.85vw,1.15rem);line-height:1.65}
 .care-body cite{display:block;font-size:.86rem;font-style:normal;color:#366059;margin-top:6px}
 .letter .care-focus{font-weight:540;font-size:1.1rem;max-width:575px;line-height:1.52;margin:17px auto 0}
 .letter .care-link:last-child{background:#e7f4ed;box-shadow:0 4px 0 #a2c9ba;color:#225748}
@@ -461,8 +461,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:355px){
   .masthead select.language{padding-inline:6px}
   .care-actions{grid-template-columns:1fr}
+  .letter .section-title{font-size:1rem;max-width:none}
+  .letter .messenger{margin-bottom:7px}
 }
 @media(max-width:760px){.scripture-wall{opacity:.54}}
+@media(max-width:355px) and (max-height:510px){
+  main{padding-top:6px}
+  .letter{padding-top:10px}
+  .letter .messenger{max-height:54px}
+  .letter h1{font-size:1.55rem}
+}
+@media(max-height:480px) and (orientation:landscape) and (max-width:960px){
+  main{padding-top:6px}
+  .letter{padding-top:12px}
+  .letter .messenger{display:none}
+  .letter h1{font-size:1.5rem}
+  .letter .section-title{font-size:1.05rem}
+  .care-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .letter .care-link{padding-inline:6px;font-size:1rem}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Christian Aid for Medical & Living Costs | Frothland","description":"Join a reviewed Christian fundraiser for medical bills, rent and living costs. See the budget, pledges, confirmed receipts and spending for each campaign.","url":"https://frothland.com/encouragement.html","isPartOf":{"@id":"https://frothland.com/#website"},"inLanguage":["en","zh","ja"]}</script>
 </head>
@@ -639,13 +656,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       </svg>
       <p class="section-title" data-en="Medical bills &amp; living costs" data-zh="大病医疗费 · 基本生活费众筹" data-ja="重い病気の治療費・生活費の支援">Medical bills &amp; living costs</p>
 <h1><span class="accent"><span data-en="Bear one another’s burdens" data-zh="彼此担当" data-ja="互いの重荷を担い合う">Bear one another’s burdens</span><svg viewBox="0 0 320 19" aria-hidden="true"><path d="M6 13Q149 -3 314 10" fill="none" stroke="#ffba2e" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
-<blockquote class="care-body"><span data-en="And if a brother or sister is naked and in lack of daily food, and one of you tells them, “Go in peace. Be warmed and filled;” yet you didn’t give them the things the body needs, what good is it?" data-zh="若是弟兄或是姊妹，赤身露体，又缺了日用的饮食；你们中间有人对他们说：「平平安安地去吧！愿你们穿得暖，吃得饱」，却不给他们身体所需用的，这有什么益处呢？" data-ja="ある兄弟または姉妹が裸でいて、その日の食物にもこと欠いている場合、あなたがたのうち、だれかが、「安らかに行きなさい。暖まって、食べ飽きなさい」と言うだけで、そのからだに必要なものを何ひとつ与えなかったとしたら、なんの役に立つか。">And if a brother or sister is naked and in lack of daily food, and one of you tells them, “Go in peace. Be warmed and filled;” yet you didn’t give them the things the body needs, what good is it?</span><cite data-en="James 2:15–16 · World English Bible" data-zh="雅各书 2:15–16 · 和合本" data-ja="ヤコブの手紙 2章15–16節 · 口語訳">James 2:15–16 · World English Bible</cite></blockquote>
-<p class="care-focus" data-en="Help cover the cost of surgery, hospital care, rent and food when illness or lost income puts them out of reach." data-zh="有人病重，交不起手术费。有人停工，家里连下个月的房租和饭钱都没了。让我们一起分担。" data-ja="重い病気の手術費や入院費、収入が途絶えたときの家賃や食費を、みんなで支え合いましょう。">Help cover the cost of surgery, hospital care, rent and food when illness or lost income puts them out of reach.</p>
 <div class="care-actions">
 <a href="https://frothland-care.mutedboat4096.chatgpt.site/?lang=en&amp;view=ask&amp;v=3957dc5e6" class="home-link care-link"><span data-en="Start a campaign" data-zh="发起求助众筹" data-ja="支援を募る">Start a campaign</span></a>
 <a href="https://frothland-care.mutedboat4096.chatgpt.site/?lang=en&amp;view=board&amp;v=3957dc5e6" class="home-link care-link"><span data-en="Join a campaign" data-zh="一起参与众筹" data-ja="みんなで支援する">Join a campaign</span></a>
 <a href="https://frothland-care.mutedboat4096.chatgpt.site/?lang=en&amp;view=notices&amp;v=3957dc5e6" class="home-link care-link"><span data-en="Public log" data-zh="项目公告" data-ja="活動記録">Public log</span></a>
 </div>
+<blockquote class="care-body"><span data-en="And if a brother or sister is naked and in lack of daily food, and one of you tells them, “Go in peace. Be warmed and filled;” yet you didn’t give them the things the body needs, what good is it?" data-zh="若是弟兄或是姊妹，赤身露体，又缺了日用的饮食；你们中间有人对他们说：「平平安安地去吧！愿你们穿得暖，吃得饱」，却不给他们身体所需用的，这有什么益处呢？" data-ja="ある兄弟または姉妹が裸でいて、その日の食物にもこと欠いている場合、あなたがたのうち、だれかが、「安らかに行きなさい。暖まって、食べ飽きなさい」と言うだけで、そのからだに必要なものを何ひとつ与えなかったとしたら、なんの役に立つか。">And if a brother or sister is naked and in lack of daily food, and one of you tells them, “Go in peace. Be warmed and filled;” yet you didn’t give them the things the body needs, what good is it?</span><cite data-en="James 2:15–16 · World English Bible" data-zh="雅各书 2:15–16 · 和合本" data-ja="ヤコブの手紙 2章15–16節 · 口語訳">James 2:15–16 · World English Bible</cite></blockquote>
+<p class="care-focus" data-en="Help cover the cost of surgery, hospital care, rent and food when illness or lost income puts them out of reach." data-zh="有人病重，交不起手术费。有人停工，家里连下个月的房租和饭钱都没了。让我们一起分担。" data-ja="重い病気の手術費や入院費、収入が途絶えたときの家賃や食費を、みんなで支え合いましょう。">Help cover the cost of surgery, hospital care, rent and food when illness or lost income puts them out of reach.</p>
 <p class="care-note" data-en="With consent, verified names, pledges, receipts, expenses and corrections are public. Frothland does not handle funds." data-zh="双方经人工核验、同意后公开实名和核验状态。认领、到账、支出和更正逐笔公示。Frothland 不经手资金。" data-ja="双方の確認と同意を経て氏名と本人確認の結果を表示し、支援予定額、入金、支出、訂正の履歴を公開します。Frothland は資金を預かりません。">With consent, verified names, pledges, receipts, expenses and corrections are public. Frothland does not handle funds.</p>
 <p class="care-urgent"><span data-en="If you need help right away, contact our" data-zh="若需要及时救助，请联系" data-ja="すぐに助けが必要な方は、">If you need help right away, contact our</span> <a href="https://bcall.us/24" rel="noopener noreferrer" target="_blank"><span data-en="24-hour online volunteers" data-zh="24小时在线志愿者" data-ja="24時間オンラインのボランティアへご連絡ください">24-hour online volunteers</span></a></p>
 <a href="/" class="home-link care-back">
