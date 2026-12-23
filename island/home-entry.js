@@ -140,7 +140,7 @@
       frame.setAttribute('loading', 'eager');
       frame.setAttribute('referrerpolicy', 'same-origin');
       const url = new URL('/island/', location.origin);
-      url.searchParams.set('arrival', '1');
+      url.searchParams.set('arrival', '0');
       url.searchParams.set('lang', language());
       frame.src = url.href;
       const openingFrame = frame;
@@ -163,7 +163,6 @@
       if (event.persisted && overlay && overlay.dataset.state === 'loading') timer = window.setTimeout(() => closeIsland('failure'), 20000);
     });
     labels();
-    if (new URL(location.href).searchParams.get('home') !== '1') openIsland();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once:true });
   else initialize();

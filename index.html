@@ -2008,9 +2008,9 @@ function storyFrame(t, put) {
       frame.setAttribute('loading', 'eager');
       frame.setAttribute('referrerpolicy', 'same-origin');
       const url = new URL('/island/', location.origin);
-      url.searchParams.set('arrival', '1');
+      url.searchParams.set('arrival', '0');
       url.searchParams.set('lang', language());
-      frame.srcdoc = JSON.parse(document.getElementById('frothland-island-document').textContent).replace('<!--FROTHLAND_ENTRY-->', '<script>window.__FROTHLAND_ENTRY__='+JSON.stringify({lang:language(),arrival:true,parentOrigin:location.origin})+'<\/script>');
+      frame.srcdoc = JSON.parse(document.getElementById('frothland-island-document').textContent).replace('<!--FROTHLAND_ENTRY-->', '<script>window.__FROTHLAND_ENTRY__='+JSON.stringify({lang:language(),arrival:false,parentOrigin:location.origin})+'<\/script>');
       const openingFrame = frame;
       frame.addEventListener('error', () => { if (frame === openingFrame) closeIsland('failure'); }, { once:true });
       overlay.addEventListener('cancel', event => { event.preventDefault(); closeIsland(); });
@@ -2031,7 +2031,6 @@ function storyFrame(t, put) {
       if (event.persisted && overlay && overlay.dataset.state === 'loading') timer = window.setTimeout(() => closeIsland('failure'), 20000);
     });
     labels();
-    if (new URL(location.href).searchParams.get('home') !== '1') openIsland();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once:true });
   else initialize();
