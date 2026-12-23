@@ -2,6 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<!-- Keep cottage returns on the island background before the page can paint. -->
+<style id="cottage-return-transition">
+html[data-cottage-return],html[data-cottage-return] body{background:#b3dcd3!important}
+html[data-cottage-return] body>:not(.home-island-overlay),html[data-cottage-return] body>:not(.home-island-overlay) *{visibility:hidden!important}
+</style>
+<script>
+(function(){
+  if(new URLSearchParams(location.search).get('return')!=='island')return;
+  document.documentElement.setAttribute('data-cottage-return','');
+  var timer;
+  function finish(){
+    clearTimeout(timer);
+    document.documentElement.removeAttribute('data-cottage-return');
+    window.removeEventListener('frothland:return-finish',finish);
+  }
+  window.addEventListener('frothland:return-finish',finish);
+  timer=setTimeout(function(){finish();window.dispatchEvent(new Event('frothland:return-timeout'));},25000);
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <title>Frothland | Online Christian Fellowship, Prayer &amp; Mutual Aid</title>
@@ -1977,6 +1997,7 @@ function storyFrame(t, put) {
       pausedByBridge = false;
     }
     function closeIsland(reason = 'user') {
+      window.dispatchEvent(new Event('frothland:return-finish'));
       if (!overlay) return;
       clearTimeout(timer); timer = 0;
       const closing = overlay;
@@ -2005,6 +2026,7 @@ function storyFrame(t, put) {
       overlay.classList.add('home-island-ready');
       loading.hidden = true;
       frame.removeAttribute('aria-busy');
+      window.dispatchEvent(new Event('frothland:return-finish'));
     }
     function onMessage(event) {
       if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
@@ -2059,6 +2081,7 @@ function connectIslandCabin(frame) { frame.cabinAccess=()=>null; }
       timer = window.setTimeout(() => closeIsland('failure'), 20000);
     }
 
+    window.addEventListener('frothland:return-timeout', () => closeIsland('failure'));
     window.addEventListener('message', onMessage);
     reopen.addEventListener('click', event => { event.stopPropagation(); openIsland(); });
     picker?.addEventListener('change', labels);
