@@ -1,0 +1,118 @@
+*{box-sizing:border-box}html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+body{background:#223f22;color:#fff0c3;font:16px system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}
+#game{position:relative;isolation:isolate;background:#65812e url(garden.webp) center/100% 100% no-repeat}
+#field,#shade,#finish{position:absolute;inset:0;width:100%;height:100%;outline:none}
+#field{cursor:crosshair}#shade{pointer-events:none;box-shadow:inset 0 0 12vmin 0 #07170577;background:linear-gradient(#101c162a,transparent 18%,transparent 75%,#14190768)}
+button{color:inherit;font:inherit;cursor:pointer;padding:0;border:none;background:none;touch-action:manipulation}button:focus-visible{outline:2px solid #fffaca;outline-offset:3px}button:active{transform:translateY(2px)}button:hover{filter:brightness(1.16)}
+.frame{background:linear-gradient(#263134f7,#101820fa 43%,#131c22f7) padding-box,linear-gradient(145deg,#714925,#ffeab3 9%,#ad7434 20%,#d4b772 45%,#805324 63%,#e2bc6a 80%,#966536) border-box;border:2px solid transparent;border-radius:9px;box-shadow:0 0 0 2px #231a13,0 5px 16px #0d130b88,inset 0 0 0 2px #141c1d,inset 0 0 0 3px #ac955864,inset 0 0 14px #000b;text-shadow:0 2px 2px #000}
+#quest,.tools{position:absolute;top:max(20px,env(safe-area-inset-top))}
+#quest{left:max(22px,env(safe-area-inset-left));pointer-events:none;display:flex;align-items:center;gap:13px;padding:10px 21px 11px 15px}
+h1,h2,.hero-name{font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.1em;font-weight:900}
+h1{font-size:24px;margin:0;line-height:1.25}#quest p{font-size:14px;margin:3px 0 0;color:#f7f2df}#score{color:#ffda87;margin-left:6px;font-variant-numeric:tabular-nums}
+.tools{right:max(22px,env(safe-area-inset-right));display:flex;gap:12px}
+.tools button{width:43px;height:43px;display:grid;place-items:center}
+.tools svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;width:21px}
+#sound[aria-pressed=true] .muted,#sound[aria-pressed=false] .waves,[hidden]{display:none!important}
+#hud{--gap:16px;display:flex;align-items:center;gap:var(--gap);position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:12px 22px 11px 15px;white-space:nowrap;border-radius:14px}
+#hud:before,#hud:after{content:"";position:absolute;top:calc(50% - 7px);width:11px;height:11px;transform:rotate(45deg);background:#77d8e9;box-shadow:inset 2px 2px #c5f3ff,inset -2px -2px #215291,0 0 0 2px #d8a650,0 0 0 4px #46331a;border:1px solid #765f30;pointer-events:none}
+#hud:before{left:-7px}#hud:after{right:-7px}
+.art{position:relative;background-image:url(atlas.webp);background-size:205% 205%;box-shadow:0 0 0 2px #422e16,0 0 0 3px #89663d,inset 0 0 8px #000b;border:2px solid #e3bb70}
+.portrait{width:78px;height:78px;background-position:1% 1%;border-radius:50%;box-shadow:0 0 0 2px #51361b,0 0 0 4px #c09548,inset 0 0 9px #16151d}
+#stats{width:150px;margin-right:4px}.hero-name{font-size:22px;margin-bottom:8px}
+.life{position:relative;background:#240f0e;border:1px solid #99865d;border-radius:4px;box-shadow:0 2px 2px #000;overflow:hidden}
+#health{height:18px;background:linear-gradient(#abde66,#55992f 49%,#397c1e 51%,#65ae35);transition:width .16s}
+#hp{position:absolute;inset:0;text-align:center;line-height:18px;font-weight:bold;font-size:13px;color:#ffffed;text-shadow:0 1px 3px #001d00,1px 0 2px #000}
+.split{height:68px;width:1px;margin:0 5px;background:linear-gradient(transparent,#c49952,transparent)}
+.spell{display:grid;justify-items:center;gap:6px;width:64px;transition:filter .15s}
+.spell span{font-size:14px;line-height:1.15;font-weight:600;text-shadow:0 1px 1px #000}
+.spell .art{width:57px;height:57px;border-radius:6px}
+.blade{background-position:99% 1%}.howl{background-position:1% 99%;border-color:#abe1f3;box-shadow:0 0 0 2px #2b5167,0 0 12px #49baff7a}
+#timer{position:absolute;inset:0;display:grid;place-items:center;font-weight:bold;color:white;font-size:22px;text-shadow:0 1px 3px #000}
+#timer:not(:empty){background:#061426b5}
+kbd{font:bold 13px system-ui;position:absolute;right:-4px;bottom:-4px;background:#1b1b19;color:#ffe7ac;border:1px solid #997244;padding:0 3px;border-radius:3px}
+#hint{position:absolute;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 124px);left:50%;transform:translateX(-50%);padding:7px 17px;background:linear-gradient(90deg,transparent,#172416b3 13% 87%,transparent);text-shadow:0 1px 3px #000,0 0 5px #000;white-space:nowrap;pointer-events:none;font-size:14px;font-weight:600;color:#fffbea;transition:opacity .4s}
+#finish:not([hidden]){background:#0a130c70;display:grid;place-items:center}#finish section{text-align:center;min-width:254px;padding:23px 35px 30px}#finish h2{margin:8px 0;font-size:28px}#finish p{margin:10px 0 22px;color:#f3eada}#finish i{font-style:normal;color:#ffc355;font-size:21px}#again{padding:8px 22px;color:#ffdf99}
+@media(max-width:620px),(max-height:555px){
+ #quest,.tools{top:max(12px,env(safe-area-inset-top))}#quest{left:max(12px,env(safe-area-inset-left));gap:8px;padding:8px 13px}
+ #quest svg{width:22px}h1{font-size:19px}#quest p{margin-top:0;font-size:13px}
+ .tools{right:max(12px,env(safe-area-inset-right));gap:9px}.tools button{width:38px;height:38px}
+ #hud{--gap:9px;bottom:max(11px,env(safe-area-inset-bottom));padding:9px 13px;width:min(92%,385px);justify-content:space-around}
+ .portrait{width:54px;height:54px}#stats{width:clamp(68px,24vw,110px);margin:0}.hero-name{font-size:18px;margin-bottom:6px}.life #health{height:16px}#hp{font-size:12px;line-height:16px}.split{display:none}
+ .spell{width:52px}.spell .art{width:46px;height:46px}.spell span{font-size:13px}
+ #hint{bottom:calc(max(11px,env(safe-area-inset-bottom)) + 96px);font-size:13px}
+}
+@media(pointer:coarse){kbd{display:none}}
+@media(max-height:500px){#hint{display:none}#hud{width:320px}#quest{padding:6px 12px}#quest svg{display:none}}
+@media(max-aspect-ratio:4/5){#game{background-size:145% 100%;background-position:47% center}}
+@media(max-aspect-ratio:3/5){#game{background-size:194% 100%;background-position:53% center}}
+
+/* Equipment and the Ring of Trust */
+#power{font-size:14px;color:#eee5cc;margin-top:5px;line-height:1.2;font-variant-numeric:tabular-nums}
+#power b{color:#ffe0a2}#power strong,#ringDetails strong{color:#9fee8b}
+#bag{display:grid;gap:8px;align-items:center;justify-items:center}
+.slots{display:flex;gap:6px}
+.slot,.gem{display:grid;place-items:center;background:radial-gradient(#162832,#080b0e);border:1px solid #987444;box-shadow:0 0 0 1px #0a0c0d,inset 0 1px 8px #020709;border-radius:5px;width:47px;height:47px;position:relative}
+.slot:not(.first):before{content:'';height:9px;width:9px;transform:rotate(45deg);border:1px solid #5e543f;box-shadow:inset 0 0 0 2px #101a20,inset 0 0 0 5px #364142}
+.slot svg{width:65%;color:#c5a971}
+.gem,#bag.filled .first{background:#162733 url(trust.webp) center/cover;border:2px solid #edc271;box-shadow:0 0 0 1px #6d4918,0 0 10px #f8bd564f}
+#bag.filled .first svg{display:none}
+#bag.worn .first:after{position:absolute;bottom:-4px;right:-3px;width:15px;height:15px;background:#1c381d;border:1px solid #98c172;border-radius:50%;color:#bdfe93;content:'✓';font:bold 12px/15px system-ui}
+.bagCaption{font-size:14px;font-weight:600}
+.bagCaption kbd{position:static;display:inline-block;margin-left:3px;min-width:18px}
+#drop{position:absolute;transform:translate(-50%,-100%);display:grid;justify-items:center;z-index:1;isolation:isolate;animation:loot-fall .3s ease-out}
+#drop .gem{width:42px;height:42px;box-shadow:0 0 7px #ffe098,0 0 18px #ffbd28}
+#drop:before{content:'';position:absolute;width:38px;height:104px;bottom:10px;background:linear-gradient(transparent,#fff8aba6,#fff8ae);filter:blur(7px);z-index:-1}
+#drop b{font-size:14px;color:#ffdf80;background:#161711e6;border-radius:3px;padding:1px 7px;margin-top:3px;white-space:nowrap}
+@keyframes loot-fall{0%{transform:translate(-50%,-45%) scale(.4)}60%{transform:translate(-50%,-128%) scale(1.1)}100%{transform:translate(-50%,-100%)}}
+#lootNote{position:absolute;pointer-events:none;top:max(21px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 16px;font-size:14px;white-space:nowrap;color:#f2eddb;line-height:1.6;animation:loot-note .35s ease-out}
+#lootNote strong{font-size:16px;color:#ffda80}#lootNote small{font-size:13px;color:#e0c88d}
+@keyframes loot-note{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+#inventory{width:min(340px,92vw);max-height:94dvh;color:#f4edd7;padding:18px 22px 22px;overflow:auto;margin:auto}
+#inventory::backdrop{background:#10150569;backdrop-filter:blur(2px)}
+#inventory header,.itemTitle{display:flex;align-items:center;gap:16px}
+#inventory header{justify-content:space-between;border-bottom:1px solid #81694785;padding-bottom:8px;margin-bottom:17px}
+#bagTitle{font-size:20px;margin:0;color:#fff1be}
+#closeBag{width:38px;height:38px;font-size:27px;line-height:1;color:#e9c685;border:1px solid #997c4e;border-radius:5px}
+#closeBag:focus:not(:focus-visible){outline:none}
+#ringDetails .gem{width:62px;height:62px}
+#ringDetails h3{margin:0 0 3px;color:#ffd273;font-size:21px;letter-spacing:2px}
+#ringState{font-size:14px;color:#b5d6bd}
+#ringDetails p,#emptyBag{line-height:1.75}
+#ringDetails p b{color:#ffeac0}
+#ringDetails p span{font-size:14px;color:#cbd4ce}
+#ringDetails blockquote{margin:0;padding:13px 0;border-block:1px solid #645640a6;text-align:center;color:#ffedb7;font:600 17px/1.6 "Songti SC","SimSun",serif}
+#ringDetails cite{display:block;font:14px/1.8 system-ui;color:#c4cabe}
+#equip{display:block;margin:18px auto 0;padding:8px 28px}
+#reward{margin:-6px auto 22px;display:flex;align-items:center;gap:12px;font-size:14px;color:#ffda84}
+#reward .gem{width:37px;height:37px}
+@media(max-width:765px),(max-height:555px){
+ #hud{--gap:10px;padding:10px 15px;width:min(93%,448px);justify-content:space-between}
+ #hud .split,.slot:not(.first),.bagCaption kbd{display:none}
+ #bag{gap:6px}.slot{width:46px;height:46px}.bagCaption{font-size:13px;line-height:1.15}
+ #stats{width:105px;margin:0}.portrait{width:58px;height:58px}.hero-name{font-size:18px;margin-bottom:5px}
+ #power{font-size:13px;margin-top:4px}.spell{width:52px}.spell .art{width:46px;height:46px}
+ #power strong{font-size:12px}
+ #lootNote{font-size:13px;gap:8px;top:auto;bottom:calc(max(11px,env(safe-area-inset-bottom)) + 102px);padding:6px 10px}
+ #lootNote .gem{width:34px;height:34px}#lootNote strong{font-size:14px}
+}
+@media(max-width:440px){
+ #hud{--gap:6px;padding:10px 12px}
+ .portrait{width:48px;height:48px}#stats{width:clamp(70px,24vw,100px)}
+ #power strong{display:none}#power:has(strong:not([hidden])) b{color:#a5f58d}
+}
+@media(max-width:365px){
+ #hud{--gap:4px;padding-inline:10px}.portrait{display:none}
+ #stats{width:78px}.spell .art,.slot{width:44px;height:44px}
+}
+@media(max-height:520px){
+ #lootNote{bottom:auto;top:max(14px,env(safe-area-inset-top));left:51%;padding:6px 14px}
+ #lootNote .gem,#lootNote small{display:none}
+ #ringDetails .gem{width:43px;height:43px}
+ #inventory{padding:9px 17px 12px}
+ #inventory header{margin-bottom:9px;padding-bottom:4px}
+ #ringDetails blockquote{padding:4px 0}
+ #ringDetails p{margin:8px 0;line-height:1.5}
+ #equip{margin-top:9px;padding:6px 22px}
+}
+@media(max-width:520px) and (max-height:520px){#lootNote{bottom:104px;top:auto}}
+@media(prefers-reduced-motion:reduce){#drop,#lootNote{animation:none}}

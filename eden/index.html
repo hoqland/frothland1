@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#142327"><title>伊甸园 · 见证者</title>
+<link rel="preload" href="garden.webp" as="image">
+<link rel="preload" href="trust.webp" as="image">
+<link rel="stylesheet" href="eden.css">
+</head>
+<body>
+<main id="game" aria-label="伊甸园即时战役">
+<canvas id="field" tabindex="0" aria-label="见证者。点击草地移动，点击悖逆攻击，按 W 召唤双狼。"></canvas>
+<div id="shade"></div>
+<div id="quest" class="frame">
+ <svg width="31" height="39" viewBox="0 0 32 40" aria-hidden="true"><path d="M16 2 30 8 28 24Q24 32 16 37 8 32 4 24L2 8Z" fill="#152e35" stroke="#efc47c" stroke-width="2"/><path d="M16 6 26 10 24 23 16 32Z" fill="#487376"/><path d="M16 10v16M10 16h12" stroke="#ffe5a2" stroke-width="3"/></svg>
+ <div><h1>伊甸园</h1><p>击败悖逆 <strong id="score">0 / 4</strong></p></div>
+</div>
+<div class="tools">
+ <button id="sound" type="button" class="frame" title="音效" aria-label="音效" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9H1v6h3l7 5V4Z" fill="currentColor"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="muted" d="m16 9 6 6m-6 0 6-6"/></svg></button>
+ <button class="frame" type="button" id="pause" title="暂停（空格）" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="4"/></svg></button>
+</div>
+<button type="button" id="drop" aria-label="拾取信任环" hidden><span class="gem"></span><b>信任环</b></button>
+<div id="lootNote" class="frame" role="status" hidden>
+ <span class="gem"></span><div><strong>已装备信任环　攻击 +10%</strong>
+ <div>“我心里倚靠他就得帮助。” <small>诗篇 28:7</small></div></div>
+</div>
+<div id="hud" class="frame">
+ <div class="portrait art"></div>
+ <div id="stats"><div class="hero-name">见证者</div>
+  <div class="life"><div id="health"></div><span id="hp">360 / 360</span></div>
+  <div id="power">攻击 <b id="damage">32</b> <strong id="buff" hidden>+10%</strong></div>
+ </div>
+ <div class="split"></div>
+ <button class="spell" id="attack" aria-label="攻击最近的悖逆" title="攻击最近的悖逆 (A)"><div class="art blade"><kbd>A</kbd></div><span>攻击</span></button>
+ <button class="spell" id="wolves" aria-label="召唤双狼" title="召唤双狼 (W)"><div class="art howl"><div id="timer"></div><kbd>W</kbd></div><span id="wolfLabel">召唤双狼</span></button>
+ <div class="split"></div>
+ <button type="button" id="bag" aria-haspopup="dialog" aria-controls="inventory" aria-keyshortcuts="I" aria-label="物品栏" title="物品栏 (I)">
+  <span class="slots" aria-hidden="true"><span class="slot first"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m6 4 3 5c-4 3-6 6-5 9 1 4 15 4 16 0 1-3-1-6-5-9l3-5-4 1-2-2-2 2Z"/><path d="M8 9h8l3 2M12 13v5m-2.5-2.5h5"/></svg></span><span class="slot"></span><span class="slot"></span></span>
+  <span class="bagCaption">物品栏 <kbd>I</kbd></span>
+ </button>
+</div>
+<div id="hint">点地移动　·　点怪攻击　·　按 W 召唤双狼</div>
+<div id="finish" hidden><section class="frame"><i>✦</i><h2 id="result">战斗胜利</h2><p id="summary"></p><button type="button" id="reward" hidden><span class="gem"></span><span>信任环 · 查看物品</span></button><button id="again" type="button" class="frame">再战一次</button></section></div>
+<dialog id="inventory" class="frame" aria-labelledby="bagTitle">
+ <header><h2 id="bagTitle">物品栏</h2><button type="button" id="closeBag" aria-label="关闭物品栏" autofocus>×</button></header>
+ <div id="emptyBag">击败第一只「悖逆」，可获得信任环。</div>
+ <article id="ringDetails" hidden>
+  <div class="itemTitle"><span class="gem"></span><div><h3>信任环</h3><span id="ringState">已装备</span></div></div>
+  <p><b>被动技能 · 得到神的帮助</b><br>见证者攻击力 <strong>+10%</strong>　<span>32 → 35.2</span></p>
+  <blockquote>“我心里倚靠他就得帮助。”<cite>《诗篇》28:7</cite></blockquote>
+  <button type="button" class="frame" id="equip">卸下</button>
+ </article>
+</dialog>
+</main>
+<script src="beasts.js"></script><script src="hero.js"></script><script src="eden.js"></script>
+</body></html>
