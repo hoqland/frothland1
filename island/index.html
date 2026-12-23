@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#9ad4d0">
+  <meta name="description" content="Frothland 小岛初见。轻点草地，和小小的岛民一起散步，探索六栋温暖的小屋。">
+  <title>Frothland · 小岛初见</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=4">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C2 6 11 3 21 3c0 10-5 17-13 13M4 21 16 9"/></symbol>
+    <symbol id="i-connect" viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11ZM9 21v-6h6v6M12 1v6M9 3h6"/></symbol>
+    <symbol id="i-fellowship" viewBox="0 0 24 24"><path d="M3 21v-9l9-8 9 8v9ZM8 21v-6h8v6M3 11V5h4v3"/></symbol>
+    <symbol id="i-care" viewBox="0 0 24 24"><path d="M12 20S2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 12-10 12Z"/></symbol>
+    <symbol id="i-worship" viewBox="0 0 24 24"><path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="3"/><ellipse cx="18" cy="15" rx="3" ry="3"/></symbol>
+    <symbol id="i-prayer" viewBox="0 0 24 24"><path d="M12 3v18M5 9h14M4 3l1 1M20 3l-1 1M3 16l2-1M21 16l-2-1"/></symbol>
+    <symbol id="i-volunteer" viewBox="0 0 24 24"><path d="M4 18V10a8 8 0 0 1 16 0v8M4 12H2v7h4v-7ZM20 12h2v7h-4v-7M18 19c0 3-3 3-6 3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.1"/></symbol>
+  </defs></svg>
+  <main id="island-stage" aria-label="Frothland 互动小岛">
+    <canvas id="world" tabindex="0" aria-label="3D 小岛。轻点地面让角色走过去；拖动环顾，双指缩放。"></canvas>
+    <div id="fallback" hidden></div>
+  </main>
+  <div class="vignette" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand"><div class="brand-line"><svg class="brand-leaf"><use href="#i-leaf"/></svg><span>frothland</span></div><p>把散开的，聚起来。</p></div>
+    <div class="top-actions"><span class="edition">小岛初见</span><button id="time-toggle" class="round-button" aria-label="切换到傍晚" title="切换到傍晚"><svg><use href="#i-sun"/></svg></button><button id="help-toggle" class="round-button" aria-label="玩法说明" title="玩法说明"><svg><use href="#i-info"/></svg></button></div>
+  </header>
+  <div class="welcome" id="welcome"><span class="eyebrow">A LITTLE PLACE TO BELONG</span><h1>你好，岛民。</h1><p>点一下草地，去走走吧。</p></div>
+  <div id="loading" class="loading" role="status"><span class="loading-leaf"><svg><use href="#i-leaf"/></svg></span><strong>正在靠岸…</strong><span>给小岛一点点时间</span></div>
+  <div class="world-tools"><span id="render-mode" hidden>轻量模式</span><button id="reset-view" class="round-button" aria-label="回到全岛视角" title="回到全岛视角"><svg><use href="#i-reset"/></svg></button></div>
+  <footer class="bottom-ui">
+    <p class="walk-hint" id="walk-hint">轻点地面散步 <span>·</span> 拖动环顾 <span>·</span> 双指缩放</p>
+    <nav class="house-dock" aria-label="探索六栋小屋" id="house-dock"></nav>
+    <p class="small-note">一座小岛，慢慢长大。 <span>FROTHLAND · FIRST SHORES</span></p>
+  </footer>
+  <dialog id="house-dialog" class="house-dialog" aria-labelledby="house-title">
+    <div class="sheet-top"><span id="house-kicker">岛上的小屋</span><button class="round-button close-dialog" aria-label="关闭小屋介绍"><svg><use href="#i-close"/></svg></button></div>
+    <div id="house-icon" class="house-badge"></div><h2 id="house-title"></h2><p id="house-description"></p>
+    <a id="house-link" class="primary-button" target="_blank" rel="noopener">打开网页</a>
+    <p class="sheet-note">先在岛上认识它，再去官网看看。</p>
+  </dialog>
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><div class="sheet-top"><span>第一次来？</span><button class="round-button close-dialog" aria-label="关闭玩法说明"><svg><use href="#i-close"/></svg></button></div><h2 id="help-title">在这里，慢慢走。</h2><ul><li><strong>点一下草地</strong><span>角色会走过去，到了就停下。</span></li><li id="camera-help"><strong>拖动、双指缩放</strong><span>换个角度，看看小岛。</span></li><li><strong>轻点小屋</strong><span>认识六个地方，打开对应的官网页面。</span></li><li><strong>点右上角的太阳</strong><span>把小岛变成温暖的傍晚。</span></li></ul><p class="sheet-note">这是第一版小岛雏形，后面会慢慢添上室内和更多互动。</p></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <noscript><div class="no-script">请开启 JavaScript 来逛小岛。<a href="https://frothland.com">也可以打开 Frothland 官网</a></div></noscript>
+  <script type="module" src="./app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* Scoped to the optional arrival preview. The original island is unchanged. */
+.arrival{--arrival-dissolve:2400ms;position:fixed;inset:0;z-index:40;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;overflow:hidden;border:0;border-radius:0;background:#e5e3a3;color:#fff8df;opacity:1;box-shadow:none;font-family:ui-rounded,"SF Pro Rounded","PingFang SC","Microsoft YaHei",system-ui,sans-serif;transition:opacity var(--arrival-dissolve) cubic-bezier(.42,0,.3,1)}
+.arrival::backdrop{background:transparent;backdrop-filter:none}
+.arrival-ambience,.arrival-shade{position:absolute;inset:-5%;pointer-events:none}
+.arrival-ambience{background:#d9ddb1 url('./assets/arrival-pasture.jpg') center/cover no-repeat;filter:blur(28px);transform:scale(1.12);opacity:.82}
+.arrival-shade{background:linear-gradient(180deg,rgba(30,58,40,.27),transparent 30%,transparent 64%,rgba(31,54,38,.27))}
+.arrival-brand{position:absolute;z-index:3;top:calc(27px + env(safe-area-inset-top));left:35px;display:flex;flex-direction:column;gap:7px;pointer-events:none;text-shadow:0 2px 18px #19392045}
+.arrival-brand>span{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:32px;letter-spacing:-1.5px;line-height:1}
+.arrival-brand>small{font-size:12px;letter-spacing:1.6px;line-height:1.5}
+.arrival-stage-wrap{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+.arrival-stage{position:relative;width:min(100vw,150vh);width:min(100vw,150dvh);aspect-ratio:3 / 2;transform-origin:50% 41%;transform:scale(1);transition:transform var(--arrival-dissolve) cubic-bezier(.3,0,.2,1),filter var(--arrival-dissolve) ease;filter:brightness(1)}
+.arrival-painting,.arrival-drawing,.arrival-drawing>svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.arrival-painting{object-fit:contain}
+.arrival-drawing>svg{overflow:hidden}
+.arrival-chapel-light{position:absolute;left:50%;top:41%;width:38%;height:57%;border-radius:50%;background:radial-gradient(ellipse,#fffce8 0%,rgba(255,251,225,.85) 23%,rgba(255,249,221,.32) 48%,transparent 72%);transform:translate(-50%,-50%) scale(.25);opacity:0;transition:transform var(--arrival-dissolve) cubic-bezier(.22,.7,.3,1),opacity 850ms ease;pointer-events:none}
+.arrival-controls{position:absolute;z-index:4;bottom:calc(28px + env(safe-area-inset-bottom));left:24px;right:24px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;transition:opacity 400ms ease}
+.arrival-status{min-height:20px;margin:0;font-size:14px;color:#fffbe9;text-shadow:0 1px 9px #23432e99;line-height:1.5;text-align:center}
+.arrival-enter{min-height:48px;min-width:135px;padding:12px 24px;border:1px solid rgba(255,253,235,.78);border-radius:99px;background:rgba(255,252,235,.91);color:#355e49;font:inherit;font-size:15px;font-weight:550;letter-spacing:1px;box-shadow:0 5px 24px #284d3621;cursor:pointer;transition:background .2s,transform .2s}
+.arrival-enter:hover{background:#fffcee;transform:translateY(-2px)}
+.arrival-enter:focus-visible{outline:3px solid #fff9df;outline-offset:5px}
+.arrival-enter:disabled{cursor:default}
+.arrival-leaving{opacity:0;pointer-events:none}
+.arrival-leaving .arrival-stage{transform:scale(1.13);filter:brightness(1.1)}
+.arrival-leaving .arrival-chapel-light{transform:translate(-50%,-50%) scale(5);opacity:1}
+.arrival-leaving .arrival-controls,.arrival-leaving .arrival-brand{opacity:0;transition:opacity 500ms ease}
+@media(max-width:700px){.arrival-brand{top:calc(24px + env(safe-area-inset-top));left:23px}.arrival-brand>span{font-size:29px}.arrival-brand>small{font-size:11px}.arrival-controls{bottom:calc(40px + env(safe-area-inset-bottom))}.arrival-stage{width:100vw}.arrival-shade{background:linear-gradient(180deg,rgba(35,61,41,.28),rgba(35,61,41,.02) 28%,rgba(35,61,41,.02) 68%,rgba(35,61,41,.27))}}
+@media(max-height:500px) and (orientation:landscape){.arrival-brand{top:15px;left:20px}.arrival-brand>span{font-size:25px}.arrival-brand>small{display:none}.arrival-controls{bottom:14px;align-items:flex-end}.arrival-status{display:none}.arrival-enter{min-height:44px;min-width:120px;padding:9px 19px}}
+@media(prefers-reduced-motion:reduce){.arrival,.arrival *{transition:none!important;animation:none!important}}
