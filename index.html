@@ -1424,9 +1424,7 @@ html:is([lang=fr],[lang=es],[lang=ar],[lang=ko]) .hero .title-end{display:block;
   const supported=code=>['en','zh','ja','fr','es','ar','ko'].includes(code);
   function initialLanguage(){
     const explicit=new URLSearchParams(location.search).get('lang');
-    if(supported(explicit))return explicit;
-    try{const remembered=localStorage.getItem(languageKey)||localStorage.getItem('frothland.prayer.language');if(supported(remembered))return remembered}catch{}
-    const browserLang=(navigator.language||'').toLowerCase().split('-')[0];return supported(browserLang)?browserLang:'en';
+    return supported(explicit)?explicit:'en';
   }
   function applyLanguage(code,persist=false){
     if(!supported(code))code='en';
@@ -1856,12 +1854,30 @@ function storyFrame(t, put) {
 .home-island-loading{position:absolute;inset:45% 20px auto;margin:0;text-align:center;font:500 16px/1.6 system-ui,"PingFang SC",sans-serif;letter-spacing:1px;color:#355e49}
 .home-island-return,.home-island-open{font:500 14px/1.3 ui-rounded,"SF Pro Rounded","PingFang SC",system-ui,sans-serif;min-height:44px;border:1px solid #ffffffa6;border-radius:99px;padding:9px 16px;background:rgba(255,253,242,.92);color:#355e49;box-shadow:0 3px 15px #315f4514;cursor:pointer;-webkit-tap-highlight-color:transparent;letter-spacing:.3px}
 .home-island-return{position:absolute;z-index:2;top:calc(25px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:160px;white-space:nowrap}
-.home-island-open{position:absolute;z-index:6;top:14px;right:14px;max-width:calc(100% - 28px)}
-.home-island-return:hover,.home-island-open:hover{background:#fffdf3}
+.home-island-return:hover{background:#fffdf3}
+.home-island-open{
+  position:absolute;z-index:6;top:14px;right:14px;max-width:calc(100% - 28px);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:4px 17px 4px 5px;min-height:48px;border:2px solid #fff9df;
+  font:630 1.04rem/1.15 var(--display);letter-spacing:.01em;color:#172f45;
+  background:linear-gradient(178deg,#fff3aa,#ffda67 55%,#ffc34a);
+  box-shadow:inset 0 2px 0 #fff9,0 3px 0 #c7812c,0 6px 12px #643d1633;
+  text-shadow:0 1px 0 #fff6;touch-action:manipulation;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
+}
+.home-island-open svg{width:36px;height:36px;flex:none;pointer-events:none;transition:transform .22s ease}
+.home-island-open span{pointer-events:none;overflow-wrap:anywhere}
+.home-island-open:dir(rtl){padding:4px 5px 4px 17px}
+@media(hover:hover){.home-island-open:hover{filter:brightness(1.045);transform:translateY(-2px);box-shadow:inset 0 2px 0 #fff9,0 4px 0 #c7812c,0 9px 16px #643d1638}
+.home-island-open:hover svg{transform:rotate(-7deg) scale(1.06)}}
+.home-island-open:active{transform:translateY(2px);box-shadow:inset 0 1px 3px #aa6d1a36,0 1px 0 #c7812c,0 2px 4px #643d1620}
+@media(prefers-reduced-motion:reduce){.home-island-open,.home-island-open svg{transition:none;transform:none!important}}
 .home-island-return:focus-visible,.home-island-open:focus-visible{outline:3px solid #377b70;outline-offset:3px}
 .home-island-notice{margin:12px auto 0;max-width:650px;padding:0 18px;text-align:center;font:400 14px/1.7 system-ui,"PingFang SC",sans-serif;color:#48644e}
 .home-island-notice[hidden],.home-island-loading[hidden]{display:none}
-@media(max-width:700px){.home-island-return{left:auto;right:113px;top:calc(18px + env(safe-area-inset-top));transform:none;max-width:76px;padding:9px 10px;font-size:12px}.home-island-open{top:10px;right:10px;padding:8px 13px;font-size:13px}}
+@media(max-width:700px){.home-island-return{left:auto;right:113px;top:calc(18px + env(safe-area-inset-top));transform:none;max-width:76px;padding:9px 10px;font-size:12px}.home-island-open,.home-island-open:dir(rtl){top:8px;right:8px;padding:4px 10px;gap:5px;min-height:44px;font-size:.875rem;letter-spacing:0}
+.home-island-open:not(:dir(rtl)){padding-left:4px}.home-island-open:dir(rtl){padding-right:4px}
+.home-island-open svg{width:30px;height:30px}}
 @media(max-width:360px){.home-island-return{top:calc(76px + env(safe-area-inset-top));right:18px;max-width:90px}}
 @media(prefers-reduced-motion:reduce){.home-island-frame{transition:none}}
 </style>
@@ -1891,6 +1907,24 @@ function storyFrame(t, put) {
     const reopen = document.createElement('button');
     reopen.type = 'button';
     reopen.className = 'home-island-open';
+    reopen.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <circle cx="24" cy="24" r="23" fill="#fffcee"/>
+      <circle cx="24" cy="24" r="21" fill="#8edee9"/>
+      <circle cx="14" cy="14" r="6" fill="#fff5a4"/>
+      <path d="M4 30Q24 26 44 30A21 21 0 0 1 4 30" fill="#2498b1"/>
+      <ellipse cx="24" cy="31" rx="17.7" ry="4.4" fill="#ffe1a0"/>
+      <path d="M7 31Q10 23 23 24Q37 23 41 31Q24 35 7 31" fill="#70a64a"/>
+      <path d="M14 28V19M36 28V18" stroke="#845036" stroke-width="2.4"/>
+      <ellipse cx="13" cy="21" rx="5" ry="6.2" fill="#28815b"/>
+      <ellipse cx="36" cy="19.4" rx="4.3" ry="6.4" fill="#348a59"/>
+      <path d="M25 15V7M22.4 10H27.6" stroke="#67442f" stroke-linecap="round" stroke-width="2"/>
+      <path d="M17 21L25 14L33 21V30H17Z" fill="#fff9db"/>
+      <path d="M15 22L25 13.5L35 22" fill="none" stroke="#d35b3f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/>
+      <path d="M22 30V26A3 3 0 0 1 28 26V30" fill="#915233"/>
+      <circle cx="25" cy="20" r="1.8" fill="#f9b434"/>
+      <path d="M13 36.5h8m5 3h6m-2-3.5h5" stroke="#b9f8ec" stroke-width="1.8" stroke-linecap="round"/>
+    </svg><span></span>`;
+    const islandLabel = reopen.querySelector('span');
     panel.appendChild(reopen);
     const notice = document.createElement('p');
     notice.className = 'home-island-notice';
@@ -1912,8 +1946,8 @@ function storyFrame(t, put) {
     }
     function labels() {
       const lang = language(), words = translations[lang];
-      reopen.textContent = failed ? words.retry : words.open;
-      reopen.setAttribute('aria-label', words.open);
+      islandLabel.textContent = failed ? words.retry : words.open;
+      reopen.setAttribute('aria-label', islandLabel.textContent);
       notice.textContent = failed ? words.failed : '';
       if (overlay) {
         overlay.lang = lang;
