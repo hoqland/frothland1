@@ -2067,6 +2067,12 @@ function connectIslandCabin(frame) { frame.cabinAccess=()=>null; }
       if (event.persisted && overlay && overlay.dataset.state === 'loading') timer = window.setTimeout(() => closeIsland('failure'), 20000);
     });
     labels();
+    if (new URL(location.href).searchParams.get('return') === 'island') {
+      const returnUrl = new URL(location.href);
+      returnUrl.searchParams.delete('return');
+      history.replaceState(history.state, '', returnUrl.pathname + returnUrl.search + returnUrl.hash);
+      openIsland();
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once:true });
   else initialize();
